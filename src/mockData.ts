@@ -32,7 +32,7 @@ export const initialProjectsData = [
     shortDesc: "A multi-vendor e-commerce marketplace featuring localized payment integrations and decentralized vendor management.",
     longDesc: "Trade Axis is a comprehensive multi-vendor e-commerce platform designed to host multiple independent storefronts under one unified brand. The system utilizes Dokan and WooCommerce to empower vendors with individual frontend dashboards for managing inventory, dynamic shipping rules, and order fulfillment. The user interface is fully responsive, built with Elementor and the WoodMart theme. It also features a custom API integration with Paynow to securely process local Zimbabwean payment methods like EcoCash and Zimswitch, complete with automated commission splitting.",
     techStack: ["WordPress", "WooCommerce", "Dokan", "Elementor", "Paynow API", "PHP"],
-    briefDocUrl: "/projects/tradeaxis/tradeaxis-brief.pdf", 
+    briefDocUrl: "/projects/tradeaxis/tradeaxis-report.pdf", 
     githubUrl: "", 
     liveUrl: "https://tradeaxis.store"
   },
@@ -120,7 +120,7 @@ export const initialProjectsData = [
     longDesc: "ProFlow Enterprise is a robust project management tool built with a professional, highly accessible design language. It features a fully functional drag-and-drop interface utilizing React and @dnd-kit, allowing users to effortlessly move tasks between 'To Do', 'In Progress', and 'Done' states. The application strictly adheres to a clean enterprise aesthetic using Tailwind CSS utility classes, completely avoiding flashy trends in favor of functional clarity. It also includes custom hooks for localStorage state persistence to ensure task data remains intact across browser sessions.",
     techStack: ["React", "Tailwind CSS", "@dnd-kit", "localStorage"],
     briefDocUrl: "/projects/proflow/proflow-brief.pdf",
-    githubUrl: "https://github.com/Oscar-Mpala/proflow.git", 
+    githubUrl: "", 
     liveUrl: "" 
   }
 ];
