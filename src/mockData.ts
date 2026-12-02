@@ -1,7 +1,8 @@
 export const initialSiteInfo = {
   email: "oscaranashempala@gmail.com",
   instagram: "https://www.instagram.com/oscarmpala.dev/", // Cleaned up key name!
-  linkedin: "https://linkedin.com/in/oscar-mpala-59201528a"
+  linkedin: "https://linkedin.com/in/oscar-mpala-59201528a",
+  whatsapp: "https://wa.me/263790912255?text=Hi%20Oscar%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
 };
 
 export const initialHeroData = {

@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import emailjs from '@emailjs/browser';
 import { motion } from 'motion/react';
-import { Mail, Github, Linkedin, Send, Instagram, CheckCircle } from 'lucide-react';
+import { Mail, Send, Instagram, CheckCircle } from 'lucide-react';
 
 interface ContactProps {
   siteInfo: any;
@@ -90,15 +90,41 @@ export default function Contact({ siteInfo }: ContactProps) {
                   </div>
                 </a>
 
-                <a href={siteInfo.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl border border-slate-200 hover:border-sky-300 hover:bg-sky-50 transition-all group">
-                  <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm border border-slate-200">
-                    <Linkedin className="w-5 h-5 text-sky-600" />
-                  </div>
-                  <div>
-                    <h4 className="text-slate-900 font-bold">LinkedIn</h4>
-                    <p className="text-slate-500 text-sm">Connect professionally</p>
-                  </div>
-                </a>
+                <a
+  href={siteInfo.whatsapp}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/70 transition-all group"
+>
+  <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm border border-slate-200 group-hover:border-emerald-200 transition-colors">
+    <svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  className="w-5 h-5 text-[#25D366]"
+  aria-hidden="true"
+>
+  {/* Hollow speech-bubble outline */}
+  <path
+    d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2z"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.3"
+    strokeLinejoin="miter"
+  />
+  {/* Inner handset */}
+  <path
+    d="M17.859 16.078c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.172.109-1.906-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.25.625.875 2.141.953 2.297.078.156.125.344.031.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.203-.328.422-.266.703-.156.281.109 1.813.859 2.125 1.016.313.156.516.234.594.359.078.141.078.781-.172 1.484z"
+    fill="currentColor"
+  />
+</svg>
+  </div>
+  <div>
+    <h4 className="text-slate-900 font-bold group-hover:text-emerald-700 transition-colors">
+      WhatsApp
+    </h4>
+    <p className="text-slate-500 text-sm">Chat directly for a quick quote</p>
+  </div>
+</a>
               </div>
             </div>
           </motion.div>
