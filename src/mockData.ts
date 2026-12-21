@@ -38,6 +38,30 @@ export const initialProjectsData = [
     liveUrl: "https://tradeaxis.store"
   },
   {
+  "id": "kova-solar",
+  "title": "Kova Solar: Residential Solar Lead-Gen Platform",
+  "thumbnailUrl": "/projects/kova-solar/thumbnail.webp",
+  "gallery": [
+    "/projects/kova-solar/thumbnail.webp",
+    "/projects/kova-solar/estimator.webp",
+    "/projects/kova-solar/installs-gallery.webp",
+    "/projects/kova-solar/quote-handoff.webp"
+  ],
+  "shortDesc": "A lead-generating website and interactive USD solar sizing tool built to pre-qualify homeowners and turn browsers into ready-to-quote WhatsApp inquiries.",
+  "longDesc": "Built to show how service and engineering businesses can turn website visitors into pre-qualified leads, Kova Solar goes beyond a static digital brochure. Instead of asking homeowners to guess technical specs, an interactive sizing engine lets them tap the appliances they want powered during load-shedding—such as borehole pumps, fridges, Starlink, or geysers—to see a realistic inverter, LiFePO4 battery, and solar array recommendation with an estimated USD budget. A transparent breakdown drawer explains the sizing assumptions to build buyer confidence, while a filterable project gallery lets prospects inspect past builds and hardware specs. With one click, the calculated setup attaches straight to the quote form, delivering structured, ready-to-action briefs via WhatsApp or phone. Built with React, TypeScript, and Tailwind CSS, the site features a sticky mobile estimator bar and optimized WebP assets for fast loading on mobile data.",
+  "techStack": [
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Vite",
+    "Lucide Icons"
+  ],
+  "briefDocUrl": "/projects/kova-solar/kova-solar-brief.pdf",
+  "githubUrl": "https://github.com/Oscar-Mpala/kova-solar.git",
+  "liveUrl": "https://kovasolar.netlify.app"
+},
+
+  {
     id: "crest-commercial",
     title: "Crest Commercial: Regional Real Estate Directory",
     thumbnailUrl: "/projects/crest-commercial/thumbnail.webp", 
