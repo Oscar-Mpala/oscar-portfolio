@@ -60,6 +60,32 @@ export const initialProjectsData = [
   "githubUrl": "https://github.com/Oscar-Mpala/kova-solar.git",
   "liveUrl": "https://kovasolar.netlify.app"
 },
+{
+  id: 'nola-and-bloom',
+  title: 'Nola & Bloom — Event Styling & Booking Studio',
+  thumbnailUrl: '/projects/nola-and-bloom/thumbnail.webp',
+  gallery: [
+    '/projects/nola-and-bloom/quote-builder.webp',
+    '/projects/nola-and-bloom/dark-showcase.webp',
+    '/projects/nola-and-bloom/steps.webp',
+    '/projects/nola-and-bloom/reviews.webp',
+  ],
+  shortDesc:
+    'A service booking and instant USD quote web app built for a Bulawayo luxury picnic, room decor, and curated gifting studio—turning messy WhatsApp catalogue inquiries into pre-priced booking briefs.',
+  longDesc:
+    'Many local hospitality and event styling businesses lose bookings inside cluttered WhatsApp Business catalogues where flat-rate packages, per-guest minimums, delivery zones, and review screenshots are forced into a basic shopping cart. Nola & Bloom reimagines that workflow as a dedicated, conversion-focused service site.\n\nClients browse four clear service pillars—Intimate Tables for Two, Group Socials, Suite Styling & Sleepovers, and Curated Gifting—inspect exact package inclusions in a slide-over drawer, and build a live USD quote. The pricing engine automatically enforces per-guest minimums (4+, 5+, or 6+ guests), swaps event add-ons and delivery fees dynamically when switching to gift hampers, previews colour palettes live, flags short-notice bookings under 72 hours, and calculates the 50% booking deposit.\n\nInstead of forcing an unfamiliar checkout, one click generates a clean, itemized WhatsApp booking brief (or a custom inspo quote) ready to send directly to the studio—cutting out repetitive pricing DMs while keeping the WhatsApp closing workflow local businesses already rely on.',
+  techStack: [
+    'React',
+    'TypeScript',
+    'Vite',
+    'Tailwind CSS',
+    'Lucide React',
+    'Netlify',
+  ],
+  briefDocUrl: '',
+  githubUrl: 'https://github.com/Oscar-Mpala/nolabloom',
+  liveUrl: 'https://nolabloom.netlify.app',
+},
 
   {
     id: "crest-commercial",
