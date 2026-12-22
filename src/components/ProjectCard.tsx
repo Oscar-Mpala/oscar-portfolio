@@ -1,20 +1,23 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 interface ProjectCardProps {
   project: {
-    id: number;
+    id: string | number;
     title: string;
     shortDesc: string;
     techStack: string[];
     thumbnailUrl: string;
+    liveUrl?: string;
   };
   index: number;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
+  const hasLiveUrl = Boolean(project.liveUrl?.trim());
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -23,46 +26,67 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       transition={{ delay: index * 0.1 }}
       className="h-full"
     >
-      {/* Bypassing Tailwind's group-hover entirely. 
-        Setting whileHover="hover" here will trigger all child animations automatically.
-      */}
       <motion.div whileHover="hover" initial="initial" className="h-full">
-        <Link 
-          to={`/project/${project.id}`}
-          className="relative bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-sky-300 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col h-full"
-        >
+        <div className="relative bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-sky-300 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col h-full">
+          {/* Stretched link keeps the entire card clickable without nesting <a> tags */}
+          <Link
+            to={`/project/${project.id}`}
+            aria-label={`View ${project.title} case study`}
+            className="absolute inset-0 z-10"
+          />
+
           {/* Image Section - Locked to 16:9 Aspect Ratio */}
           <div className="relative aspect-video w-full overflow-hidden border-b border-slate-200 bg-slate-100">
-            
-            {/* Hover Overlay & Button */}
-            <motion.div 
+            {/* Hover Overlay & Action Buttons */}
+            <motion.div
               variants={{
                 initial: { opacity: 0 },
                 hover: { opacity: 1 }
               }}
               transition={{ duration: 0.3 }}
-              className="absolute inset-0 bg-slate-900/40 z-20 flex items-center justify-center backdrop-blur-sm"
+              className="absolute inset-0 bg-slate-900/40 z-20 flex items-center justify-center backdrop-blur-sm pointer-events-none px-4"
             >
-              <motion.span 
-                variants={{
-                  initial: { y: 20 },
-                  hover: { y: 0 }
-                }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-                className="bg-sky-600 text-white font-bold py-2.5 px-6 rounded-full shadow-lg flex items-center gap-2"
-              >
-                View Case Study <ArrowRight className="w-4 h-4" />
-              </motion.span>
+              <motion.div
+  variants={{
+    initial: { y: 20, pointerEvents: 'none' as const },
+    hover: { y: 0, pointerEvents: 'auto' as const }
+  }}
+  transition={{ duration: 0.3, ease: 'easeOut' }}
+  className={
+    hasLiveUrl
+      ? 'grid grid-cols-2 gap-3 w-full max-w-[336px]'
+      : 'flex items-center justify-center'
+  }
+>
+  <Link
+    to={`/project/${project.id}`}
+    className="bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold py-2.5 px-5 rounded-full shadow-lg flex items-center justify-center gap-2 transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+  >
+    {hasLiveUrl ? 'Case Study' : 'View Case Study'} <ArrowRight className="w-4 h-4 shrink-0" />
+  </Link>
+
+  {hasLiveUrl && (
+    <a
+      href={project.liveUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="bg-white hover:bg-slate-100 text-slate-900 text-sm font-bold py-2.5 px-5 rounded-full shadow-lg flex items-center justify-center gap-2 transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+    >
+      Live Site <ExternalLink className="w-4 h-4 shrink-0" />
+    </a>
+  )}
+</motion.div>
+
             </motion.div>
 
-            <motion.img 
+            <motion.img
               variants={{
                 initial: { scale: 1 },
                 hover: { scale: 1.05 }
               }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              src={project.thumbnailUrl} 
-              alt={project.title} 
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+              src={project.thumbnailUrl}
+              alt={project.title}
               className="w-full h-full object-cover"
               referrerPolicy="no-referrer"
             />
@@ -70,10 +94,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
 
           {/* Content Section */}
           <div className="p-8 flex-1 flex flex-col">
-            <motion.h3 
+            <motion.h3
               variants={{
-                initial: { color: "#0f172a" }, // Tailwind's slate-900 hex
-                hover: { color: "#0284c7" } // Tailwind's sky-600 hex
+                initial: { color: '#0f172a' },
+                hover: { color: '#0284c7' }
               }}
               transition={{ duration: 0.2 }}
               className="text-2xl font-bold mb-3"
@@ -83,16 +107,19 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             <p className="text-slate-600 mb-6 leading-relaxed flex-1">
               {project.shortDesc}
             </p>
-            
+
             <div className="flex flex-wrap gap-2 mt-auto">
               {project.techStack.map((tag, idx) => (
-                <span key={idx} className="px-3 py-1 text-xs font-bold text-sky-700 bg-sky-50 rounded-full border border-sky-200">
+                <span
+                  key={idx}
+                  className="px-3 py-1 text-xs font-bold text-sky-700 bg-sky-50 rounded-full border border-sky-200"
+                >
                   {tag}
                 </span>
               ))}
             </div>
           </div>
-        </Link>
+        </div>
       </motion.div>
     </motion.div>
   );
