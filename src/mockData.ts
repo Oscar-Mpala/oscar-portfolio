@@ -87,6 +87,35 @@ export const initialProjectsData = [
   githubUrl: 'https://github.com/Oscar-Mpala/nolabloom',
   liveUrl: 'https://nolabloom.netlify.app',
 },
+{
+  id: 'maren-dental-clinic',
+  title: 'Maren Dental Clinic',
+  thumbnailUrl: '/projects/maren-dental/maren-dental-thumb.webp',
+  gallery: [
+    '/projects/maren-dental/maren-dental-thumb.webp',
+    '/projects/maren-dental/maren-dental-fan.webp',
+    '/projects/maren-dental/maren-dental-service.webp',
+    '/projects/maren-dental/maren-dental-booking1.webp',
+    '/projects/maren-dental/maren-dental-booking2.webp',
+    '/projects/maren-dental/maren-dental-testimonial.webp',
+    '/projects/maren-dental/maren-dental-footer.webp',
+  ],
+  shortDesc:
+    'A conversion-focused private dental practice platform for Harare patients featuring an interactive 5-card treatment deck, specialist bios, and a live USD/Medical Aid appointment scheduler with WhatsApp handoff.',
+  longDesc:
+    'Built to help private dental and medical clinics replace slow brochure sites with an immediate patient-booking engine. Maren Dental Clinic combines warm architectural photography and frosted-glass UI controls with practical local billing workflows: patients explore five core treatments through an interactive arched card fan (flattening into a swipeable carousel on mobile), inspect transparent USD starting fees, and pre-fill a live scheduler directly from any treatment or doctor card. The booking engine includes a same-day toothache emergency triage mode, Zimbabwean medical aid shortfall guidance (CIMAS, First Mutual, Generation Health, Alliance, PSMAS), a floating mobile booking dock, and a one-tap WhatsApp confirmation handoff with generated reference codes.',
+  techStack: [
+    'React',
+    'TypeScript',
+    'Vite',
+    'Tailwind CSS',
+    'Lucide React',
+  ],
+  briefDocUrl: '/briefs/maren-dental-clinic-brief.pdf',
+  githubUrl: 'https://github.com/oscaranashempala/maren-dental-clinic',
+  liveUrl: 'https://maren-dental.netlify.app',
+},
+
 
   {
     id: "crest-commercial",
