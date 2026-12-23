@@ -65,6 +65,7 @@ export const initialProjectsData = [
   title: 'Nola & Bloom — Event Styling & Booking Studio',
   thumbnailUrl: '/projects/nola-and-bloom/thumbnail.webp',
   gallery: [
+    '/projects/nola-and-bloom/thumbnail.webp',
     '/projects/nola-and-bloom/quote-builder.webp',
     '/projects/nola-and-bloom/dark-showcase.webp',
     '/projects/nola-and-bloom/steps.webp',

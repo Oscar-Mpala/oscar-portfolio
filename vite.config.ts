@@ -15,6 +15,8 @@ export default defineConfig({
         '/projects',
         // Beautiful, SEO-friendly routes
         '/project/tradeaxis',
+        '/project/kova-solar',
+        '/project/nola-and-bloom',
         '/project/crest-commercial',
         '/project/harrison-vance',
         '/project/zenith',
