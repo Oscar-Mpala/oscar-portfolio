@@ -61,6 +61,35 @@ export const initialProjectsData = [
   "liveUrl": "https://kovasolar.netlify.app"
 },
 {
+  id: 'calder-motor-works',
+  title: 'Calder Motor Works: Auto Repair & Service Booking Platform',
+  thumbnailUrl: '/projects/calder/hero.webp',
+  gallery: [
+    '/projects/calder/hero.webp',
+    '/projects/calder/services.webp',
+    '/projects/calder/booking.webp',
+    '/projects/calder/assurance.webp',
+    '/projects/calder/testimonials.webp',
+    '/projects/calder/contact.webp',
+    '/projects/calder/footer.webp',
+  ],
+  shortDesc:
+    'A clean, conversion-focused website for an independent auto repair workshop in Msasa, Harare—featuring upfront USD service menus, a live repair estimator, and structured WhatsApp bay booking.',
+  longDesc:
+    'Built to show local workshops, mechanics, and service businesses how a clear, modern website turns hesitant browsers into confirmed bookings. Instead of forcing drivers into endless WhatsApp back-and-forth just to ask for basic pricing, Calder Motor Works pairs a fixed-menu Bento service grid with an interactive Repair Estimator that adjusts realistic USD ranges by vehicle class (Compact, Sedan/SUV, 4x4/Bakkie) and parts preference (Aftermarket vs. OEM/Genuine) while automatically preventing Minor/Major service double-billing. Once a driver locks their estimate, the Bay Booking form pre-fills their entire job sheet and generates a ready-to-send WhatsApp booking message with a reference number. Engineered with strict mobile ergonomics—including capped service cards, compact 2-column job chips, swipeable driver reviews, and a scroll-gated sticky mobile summary bar.',
+  techStack: [
+    'React',
+    'TypeScript',
+    'Vite',
+    'Tailwind CSS',
+    'Lucide React',
+  ],
+  briefDocUrl: '/docs/calder-motor-works-brief.pdf',
+  githubUrl: 'https://github.com/oscaranashempala/calder-motor-works',
+  liveUrl: 'https://caldermotorworks.vercel.app',
+},
+
+{
   id: 'nola-and-bloom',
   title: 'Nola & Bloom — Event Styling & Booking Studio',
   thumbnailUrl: '/projects/nola-and-bloom/thumbnail.webp',
@@ -89,7 +118,7 @@ export const initialProjectsData = [
 },
 {
   id: 'maren-dental-clinic',
-  title: 'Maren Dental Clinic',
+  title: 'Maren Dental: Private Clinic & Appointment Booking Platform',
   thumbnailUrl: '/projects/maren-dental/maren-dental-thumb.webp',
   gallery: [
     '/projects/maren-dental/maren-dental-thumb.webp',
