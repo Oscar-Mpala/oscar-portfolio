@@ -6,6 +6,9 @@ import Home from './pages/Home';
 import ProjectDetail from './pages/ProjectDetail';
 import AdminDashboard from './pages/AdminDashboard';
 import AllProjects from './pages/AllProjects';
+import ResearchHub from './pages/ResearchHub';
+import ResearchDetail from './pages/ResearchDetail';
+
 import { initialSiteInfo, initialHeroData, initialAboutData, initialSkillsData, initialProjectsData } from './mockData';
 
 const useReferralTracking = () => {
@@ -75,6 +78,22 @@ const AnimatedRoutes = ({ siteInfo, setSiteInfo, heroData, setHeroData, aboutDat
           } 
         />
         <Route 
+          path="/research" 
+          element={
+            <PageWrapper>
+              <ResearchHub siteInfo={siteInfo} />
+            </PageWrapper>
+          } 
+        />
+        <Route 
+          path="/research/:slug" 
+          element={
+            <PageWrapper>
+              <ResearchDetail siteInfo={siteInfo} />
+            </PageWrapper>
+          } 
+        />
+        <Route 
           path="/admin" 
           element={
             <PageWrapper>
@@ -92,18 +111,10 @@ const AnimatedRoutes = ({ siteInfo, setSiteInfo, heroData, setHeroData, aboutDat
           path="*" 
           element={
             <PageWrapper>
-              <NotFound />
+              <NotFound siteInfo={siteInfo} />
             </PageWrapper>
           } 
         />
-        <Route 
-  path="*" 
-  element={
-    <PageWrapper>
-      <NotFound siteInfo={siteInfo} />
-    </PageWrapper>
-  } 
-/>
       </Routes>
     </AnimatePresence>
   );
@@ -148,3 +159,4 @@ export default function App() {
     </div>
   );
 }
+

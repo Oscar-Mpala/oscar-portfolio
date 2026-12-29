@@ -1,9 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowLeft, Github, ExternalLink, FileText, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  Github,
+  ExternalLink,
+  FileText,
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  Maximize2,
+} from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import HardwareArticle from '../components/HardwareArticle';
+import ImageLightbox, { type LightboxImage } from '../components/ImageLightbox';
 
 interface ProjectDetailProps {
   projectsData: any[];
@@ -14,21 +25,44 @@ export default function ProjectDetail({ projectsData, siteInfo }: ProjectDetailP
   const { id } = useParams<{ id: string }>();
   const project = projectsData?.find((p) => String(p.id) === id) || projectsData?.[0];
 
+  const backHref =
+    project?.category && project.category !== 'website'
+      ? `/projects?tab=${project.category}`
+      : '/projects';
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
 
-  const gallery = project?.gallery?.length ? project.gallery : [
-    project?.thumbnailUrl || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80'
-  ];
-  
-  // The index the user is trying to navigate to
+  const gallery: string[] = project?.gallery?.length
+    ? project.gallery
+    : [
+        project?.thumbnailUrl ||
+          'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+      ];
+
+  const lightboxImages = useMemo<LightboxImage[]>(
+    () =>
+      gallery.map((src, idx) => ({
+        src,
+        alt: `${project?.title ?? 'Project'} screenshot ${idx + 1}`,
+        caption: `${project?.title ?? 'Project'} — Screen ${idx + 1} of ${gallery.length}`,
+      })),
+    [gallery, project?.title]
+  );
+
   const [activeIndex, setActiveIndex] = useState(0);
-  // The index of the image that is currently fully loaded and visible
   const [displayedIndex, setDisplayedIndex] = useState(0);
-  // Initial load is false so the thumbnail doesn't have an artificial delay
   const [isLoading, setIsLoading] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    setActiveIndex(0);
+    setDisplayedIndex(0);
+    setIsLoading(false);
+    setLightboxIndex(null);
+  }, [id]);
 
   const handleImageChange = (newIndex: number) => {
     if (newIndex === activeIndex) return;
@@ -52,14 +86,28 @@ export default function ProjectDetail({ projectsData, siteInfo }: ProjectDetailP
     );
   }
 
+  // Render the unified Engineering Monograph layout for hardware builds
+  if (project.category === 'hardware' && project.article) {
+    return (
+      <>
+        <Navbar siteInfo={siteInfo} />
+        <HardwareArticle project={project} backHref={backHref} />
+        <Footer />
+      </>
+    );
+  }
+
+  // Standard Case-Study layout for Client Websites & Web Apps
   return (
     <>
       <Navbar siteInfo={siteInfo} />
-      
+
       <main className="flex-1 pt-32 pb-24 relative z-10">
         <div className="container mx-auto px-6 max-w-4xl">
-          
-          <Link to="/projects" className="inline-flex items-center gap-2 text-slate-500 hover:text-sky-600 mb-10 transition-colors font-semibold">
+          <Link
+            to={backHref}
+            className="inline-flex items-center gap-2 text-slate-500 hover:text-sky-600 mb-10 transition-colors font-semibold"
+          >
             <ArrowLeft size={20} /> Back to Projects
           </Link>
 
@@ -70,33 +118,39 @@ export default function ProjectDetail({ projectsData, siteInfo }: ProjectDetailP
           >
             {/* Title & Tech Stack */}
             <div className="text-center">
-              <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">{project.title}</h1>
+              <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">
+                {project.title}
+              </h1>
               <div className="flex flex-wrap justify-center gap-2">
                 {project.techStack.map((tag: string, idx: number) => (
-                  <span key={idx} className="px-4 py-1.5 text-xs font-bold text-sky-700 bg-sky-50 rounded-full border border-sky-200">
+                  <span
+                    key={idx}
+                    className="px-4 py-1.5 text-xs font-bold text-sky-700 bg-sky-50 rounded-full border border-sky-200"
+                  >
                     {tag}
                   </span>
                 ))}
               </div>
             </div>
 
-            {/* Interactive Image Carousel */}
+            {/* Interactive Image Carousel (Tap/Click to open Full-Screen Lightbox) */}
             <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm group w-full">
-              <div className="aspect-video w-full relative flex items-center justify-center bg-slate-100 overflow-hidden">
-                
-                {/* 1. BASE LAYER (Previous Image): Stays visible, blurs and darkens when a new image is loading */}
-                <img 
-                  src={gallery[displayedIndex]} 
-                  alt="Previous preview" 
+              <div
+                onClick={() => setLightboxIndex(activeIndex)}
+                className="aspect-video w-full relative flex items-center justify-center bg-slate-100 overflow-hidden cursor-zoom-in"
+              >
+                <img
+                  src={gallery[displayedIndex]}
+                  alt="Previous preview"
                   className={`absolute inset-0 w-full h-full object-cover transition-all duration-300 ease-in-out ${
-                    isLoading ? 'blur-md scale-105 brightness-75' : 'blur-0 scale-100 brightness-100'
+                    isLoading
+                      ? 'blur-md scale-105 brightness-75'
+                      : 'blur-0 scale-100 brightness-100'
                   }`}
                 />
-
-                {/* 2. TARGET LAYER (Next Image): Invisible until onLoad fires */}
-                <img 
-                  src={gallery[activeIndex]} 
-                  alt={`${project.title} preview ${activeIndex + 1}`} 
+                <img
+                  src={gallery[activeIndex]}
+                  alt={`${project.title} preview ${activeIndex + 1}`}
                   onLoad={() => {
                     setIsLoading(false);
                     setDisplayedIndex(activeIndex);
@@ -106,38 +160,55 @@ export default function ProjectDetail({ projectsData, siteInfo }: ProjectDetailP
                   }`}
                   referrerPolicy="no-referrer"
                 />
-
-                {/* Spinner Overlay */}
                 {isLoading && (
                   <div className="absolute inset-0 flex items-center justify-center z-20 text-white drop-shadow-md">
                     <Loader2 className="w-10 h-10 animate-spin" />
                   </div>
                 )}
+
+                {/* Subtle Full-Screen Trigger Pill */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightboxIndex(activeIndex);
+                  }}
+                  aria-label="Inspect full screen"
+                  className="absolute top-3 right-3 z-30 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-900/65 hover:bg-slate-900/85 text-white text-[11px] font-semibold backdrop-blur-sm transition-opacity sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  <span>Expand</span>
+                </button>
               </div>
 
-              {/* Controls */}
               {gallery.length > 1 && (
                 <>
-                  <button 
+                  <button
+                    type="button"
                     onClick={prevImage}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white text-slate-900 shadow-lg border border-slate-200 hover:scale-110 hover:bg-slate-50 transition-all z-30"
+                    aria-label="Previous slide"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white text-slate-900 shadow-lg border border-slate-200 hover:scale-110 hover:bg-slate-50 transition-all z-30 cursor-pointer"
                   >
                     <ChevronLeft className="w-6 h-6" />
                   </button>
-                  <button 
+                  <button
+                    type="button"
                     onClick={nextImage}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white text-slate-900 shadow-lg border border-slate-200 hover:scale-110 hover:bg-slate-50 transition-all z-30"
+                    aria-label="Next slide"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white text-slate-900 shadow-lg border border-slate-200 hover:scale-110 hover:bg-slate-50 transition-all z-30 cursor-pointer"
                   >
                     <ChevronRight className="w-6 h-6" />
                   </button>
-                  
-                  {/* Dots - Tied to activeIndex */}
                   <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/40 backdrop-blur-sm z-30">
                     {gallery.map((_: any, idx: number) => (
                       <button
+                        type="button"
                         key={idx}
                         onClick={() => handleImageChange(idx)}
-                        className={`w-2 h-2 rounded-full transition-all ${idx === activeIndex ? 'bg-white w-5' : 'bg-white/50 hover:bg-white'}`}
+                        aria-label={`Go to slide ${idx + 1}`}
+                        className={`w-2 h-2 rounded-full transition-all cursor-pointer ${
+                          idx === activeIndex ? 'bg-white w-5' : 'bg-white/50 hover:bg-white'
+                        }`}
                       />
                     ))}
                   </div>
@@ -147,53 +218,71 @@ export default function ProjectDetail({ projectsData, siteInfo }: ProjectDetailP
 
             {/* Description & Details */}
             <div className="prose prose-lg max-w-none text-slate-600">
-              <p className="text-xl leading-relaxed mb-8 text-center px-4">{project.shortDesc}</p>
-              
+              <p className="text-xl leading-relaxed mb-8 text-center px-4">
+                {project.shortDesc}
+              </p>
+
               <div className="bg-white p-8 md:p-10 rounded-2xl border border-slate-200 shadow-sm">
-                  <h3 className="text-slate-900 font-bold text-2xl mb-6">Project Overview</h3>
-                  <p className="whitespace-pre-line leading-relaxed text-slate-600">
-                    {project.longDesc || "Detailed project documentation and architecture overview goes here."}
-                  </p>
+                <h3 className="text-slate-900 font-bold text-2xl mb-6">Project Overview</h3>
+                <p className="whitespace-pre-line leading-relaxed text-slate-600">
+                  {project.longDesc ||
+                    'Detailed project documentation and architecture overview goes here.'}
+                </p>
               </div>
             </div>
 
             {/* Action Buttons (Bottom) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
-              <a 
-                href={project.briefDocUrl || '#'} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="flex items-center justify-center gap-2 px-6 py-4 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 rounded-xl transition-all font-bold shadow-sm hover:border-sky-300 hover:text-sky-600"
-              >
-                <FileText size={20} /> Download Report
-              </a>
+              {project.briefDocUrl ? (
+                <a
+                  href={project.briefDocUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-6 py-4 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 rounded-xl transition-all font-bold shadow-sm hover:border-sky-300 hover:text-sky-600"
+                >
+                  <FileText size={20} /> Download Report
+                </a>
+              ) : (
+                <button
+                  disabled
+                  className="flex items-center justify-center gap-2 px-6 py-4 bg-slate-50 border border-slate-200 text-slate-400 rounded-xl font-bold opacity-60 cursor-not-allowed"
+                >
+                  <FileText size={20} /> No Report
+                </button>
+              )}
 
               {project.githubUrl ? (
-                <a 
-                  href={project.githubUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-6 py-4 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 rounded-xl transition-all font-bold shadow-sm hover:border-slate-400"
                 >
                   <Github size={20} /> GitHub Repo
                 </a>
               ) : (
-                <button disabled className="flex items-center justify-center gap-2 px-6 py-4 bg-slate-50 border border-slate-200 text-slate-400 rounded-xl font-bold opacity-60 cursor-not-allowed">
+                <button
+                  disabled
+                  className="flex items-center justify-center gap-2 px-6 py-4 bg-slate-50 border border-slate-200 text-slate-400 rounded-xl font-bold opacity-60 cursor-not-allowed"
+                >
                   <Github size={20} /> Repo Private
                 </button>
               )}
 
               {project.liveUrl ? (
-                <a 
-                  href={project.liveUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-6 py-4 bg-sky-600 hover:bg-sky-700 text-white rounded-xl transition-all font-bold shadow-sm"
                 >
                   <ExternalLink size={20} /> Live Site
                 </a>
               ) : (
-                <button disabled className="flex items-center justify-center gap-2 px-6 py-4 bg-slate-200 border border-slate-300 text-slate-500 rounded-xl font-bold opacity-60 cursor-not-allowed">
+                <button
+                  disabled
+                  className="flex items-center justify-center gap-2 px-6 py-4 bg-slate-200 border border-slate-300 text-slate-500 rounded-xl font-bold opacity-60 cursor-not-allowed"
+                >
                   <ExternalLink size={20} /> Offline
                 </button>
               )}
@@ -201,6 +290,16 @@ export default function ProjectDetail({ projectsData, siteInfo }: ProjectDetailP
           </motion.div>
         </div>
       </main>
+
+      <ImageLightbox
+        images={lightboxImages}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onChangeIndex={(nextIdx) => {
+          setLightboxIndex(nextIdx);
+          handleImageChange(nextIdx);
+        }}
+      />
 
       <Footer />
     </>

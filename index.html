@@ -3,19 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+
     <!-- Google Search Console Verification -->
     <meta name="google-site-verification" content="0pvqGH-Y5gWQPwcTwKlUwR6y_KI0utqjEw7DilrdZXA" />
 
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://oscarmpala.co.zw/" />
+
     <!-- Primary Meta Tags -->
-    <title>Oscar A. Mpala | Full-Stack Developer & Electronic Engineer</title>
+    <title>Oscar A. Mpala | Full-Stack Developer &amp; Electronic Engineer</title>
     <meta name="title" content="Oscar A. Mpala | Full-Stack Developer & Electronic Engineer" />
     <meta name="description" content="Full-Stack Web Developer and Electronic Engineering undergraduate at NUST, Zimbabwe, bridging hardware and software." />
-    
-    <!-- Mobile Browser Theme Color (Matches your new background!) -->
+
+    <!-- Mobile Browser Theme Color -->
     <meta name="theme-color" content="#ececec" />
 
-    <!-- Favicon & Apple Touch Icon (This fixes the WhatsApp badge!) -->
+    <!-- Favicon & Apple Touch Icon -->
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
 
@@ -28,13 +31,64 @@
     <meta property="og:image" content="https://oscarmpala.co.zw/portfolio-thumbnail.png" />
 
     <!-- Twitter / X -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://oscarmpala.co.zw/" />
-    <meta property="twitter:title" content="Oscar A. Mpala | Full-Stack Developer & Electronic Engineer" />
-    <meta property="twitter:description" content="Full-Stack Web Developer and Electronic Engineering undergraduate at NUST, Zimbabwe, bridging hardware and software." />
-    <meta property="twitter:image" content="https://oscarmpala.co.zw/portfolio-thumbnail.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://oscarmpala.co.zw/" />
+    <meta name="twitter:title" content="Oscar A. Mpala | Full-Stack Developer & Electronic Engineer" />
+    <meta name="twitter:description" content="Full-Stack Web Developer and Electronic Engineering undergraduate at NUST, Zimbabwe, bridging hardware and software." />
+    <meta name="twitter:image" content="https://oscarmpala.co.zw/portfolio-thumbnail.png" />
+
+    <!-- Structured Data (Entity Graph) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://oscarmpala.co.zw/#person",
+            "name": "Oscar A. Mpala",
+            "alternateName": [
+              "Oscar Mpala",
+              "Oscar Anashe Mpala",
+              "oscarmpala.dev",
+              "oscarmpala05"
+            ],
+            "url": "https://oscarmpala.co.zw/",
+            "image": "https://oscarmpala.co.zw/oscar-mpala-developer.webp",
+            "email": "mailto:oscaranashempala@gmail.com",
+            "telephone": "+263790912255",
+            "jobTitle": "Full-Stack Web Developer & Electronic Engineering Student",
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "National University of Science and Technology (NUST)"
+            },
+            "areaServed": [
+              "Bulawayo, Zimbabwe",
+              "Kwekwe, Zimbabwe",
+              "Harare, Zimbabwe"
+            ],
+            "sameAs": [
+              "https://www.linkedin.com/in/oscarmpala05/",
+              "https://www.instagram.com/oscarmpala.dev/",
+              "https://www.facebook.com/oscarmpala.dev/",
+              "https://github.com/Oscar-Mpala",
+              "https://www.instagram.com/oscarmpala05/",
+              "https://www.facebook.com/oscarmpala05/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://oscarmpala.co.zw/#website",
+            "url": "https://oscarmpala.co.zw/",
+            "name": "Oscar A. Mpala | Full-Stack Developer & Electronic Engineer",
+            "publisher": {
+              "@id": "https://oscarmpala.co.zw/#person"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
-  
+
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

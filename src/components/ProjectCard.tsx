@@ -2,10 +2,12 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ProjectCategory } from '../mockData';
 
 interface ProjectCardProps {
   project: {
     id: string | number;
+    category?: ProjectCategory;
     title: string;
     shortDesc: string;
     techStack: string[];
@@ -17,6 +19,11 @@ interface ProjectCardProps {
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
   const hasLiveUrl = Boolean(project.liveUrl?.trim());
+  const isHardware = project.category === 'hardware';
+
+  const primaryLabel = isHardware
+    ? hasLiveUrl ? 'Read Docs' : 'View Documentation'
+    : hasLiveUrl ? 'Case Study' : 'View Case Study';
 
   return (
     <motion.div
@@ -31,7 +38,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           {/* Stretched link keeps the entire card clickable without nesting <a> tags */}
           <Link
             to={`/project/${project.id}`}
-            aria-label={`View ${project.title} case study`}
+            aria-label={`View ${project.title} ${isHardware ? 'documentation' : 'case study'}`}
             className="absolute inset-0 z-10"
           />
 
@@ -47,36 +54,35 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
               className="absolute inset-0 bg-slate-900/40 z-20 flex items-center justify-center backdrop-blur-sm pointer-events-none px-4"
             >
               <motion.div
-  variants={{
-    initial: { y: 20, pointerEvents: 'none' as const },
-    hover: { y: 0, pointerEvents: 'auto' as const }
-  }}
-  transition={{ duration: 0.3, ease: 'easeOut' }}
-  className={
-    hasLiveUrl
-      ? 'grid grid-cols-2 gap-3 w-full max-w-[336px]'
-      : 'flex items-center justify-center'
-  }
->
-  <Link
-    to={`/project/${project.id}`}
-    className="bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold py-2.5 px-5 rounded-full shadow-lg flex items-center justify-center gap-2 transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-  >
-    {hasLiveUrl ? 'Case Study' : 'View Case Study'} <ArrowRight className="w-4 h-4 shrink-0" />
-  </Link>
+                variants={{
+                  initial: { y: 20, pointerEvents: 'none' as const },
+                  hover: { y: 0, pointerEvents: 'auto' as const }
+                }}
+                transition={{ duration: 0.3, ease: 'easeOut' }}
+                className={
+                  hasLiveUrl
+                    ? 'grid grid-cols-2 gap-3 w-full max-w-[336px]'
+                    : 'flex items-center justify-center'
+                }
+              >
+                <Link
+                  to={`/project/${project.id}`}
+                  className="bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold py-2.5 px-5 rounded-full shadow-lg flex items-center justify-center gap-2 transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                >
+                  {primaryLabel} <ArrowRight className="w-4 h-4 shrink-0" />
+                </Link>
 
-  {hasLiveUrl && (
-    <a
-      href={project.liveUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="bg-white hover:bg-slate-100 text-slate-900 text-sm font-bold py-2.5 px-5 rounded-full shadow-lg flex items-center justify-center gap-2 transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-    >
-      Live Site <ExternalLink className="w-4 h-4 shrink-0" />
-    </a>
-  )}
-</motion.div>
-
+                {hasLiveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-white hover:bg-slate-100 text-slate-900 text-sm font-bold py-2.5 px-5 rounded-full shadow-lg flex items-center justify-center gap-2 transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    Live Site <ExternalLink className="w-4 h-4 shrink-0" />
+                  </a>
+                )}
+              </motion.div>
             </motion.div>
 
             <motion.img

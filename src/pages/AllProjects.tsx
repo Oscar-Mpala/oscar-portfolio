@@ -1,20 +1,52 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ProjectCard from '../components/ProjectCard';
+import ProjectTabs from '../components/ProjectTabs';
+import { ProjectCategory } from '../mockData';
 
 interface AllProjectsProps {
   projectsData: any[];
   siteInfo: any;
 }
 
+const VALID_TABS: ProjectCategory[] = ['website', 'webapp', 'hardware'];
+
 export default function AllProjects({ projectsData, siteInfo }: AllProjectsProps) {
-  
-  // Instantly snap to the top of the page when loaded
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabParam = searchParams.get('tab') as ProjectCategory | null;
+  const activeTab: ProjectCategory =
+    tabParam && VALID_TABS.includes(tabParam) ? tabParam : 'website';
+
+  // Instantly snap to the top of the page when loaded or when switching tabs
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
+  }, [activeTab]);
+
+  const handleTabChange = (tab: ProjectCategory) => {
+    if (tab === 'website') {
+      searchParams.delete('tab');
+      setSearchParams(searchParams, { replace: true });
+    } else {
+      setSearchParams({ tab }, { replace: true });
+    }
+  };
+
+  const counts = useMemo(
+    () => ({
+      website: projectsData.filter((p) => (p.category ?? 'website') === 'website').length,
+      webapp: projectsData.filter((p) => p.category === 'webapp').length,
+      hardware: projectsData.filter((p) => p.category === 'hardware').length
+    }),
+    [projectsData]
+  );
+
+  const filteredProjects = useMemo(
+    () => projectsData.filter((p) => (p.category ?? 'website') === activeTab),
+    [projectsData, activeTab]
+  );
 
   return (
     <>
@@ -25,23 +57,44 @@ export default function AllProjects({ projectsData, siteInfo }: AllProjectsProps
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-16"
+            className="text-center mb-12"
           >
             {/* Fixed the dark-theme text colors to match the light-theme palette */}
             <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">
               All <span className="text-sky-600">Projects</span>
             </h1>
             <p className="text-slate-600 font-medium max-w-2xl mx-auto text-lg">
-              A complete archive of my full-stack web development work, showcasing various technologies and solutions.
+              A complete archive of my client websites, interactive web apps, and engineering builds.
             </p>
           </motion.div>
 
-          {/* Grid Layout for the new 16:9 Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projectsData.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
-            ))}
-          </div>
+          <ProjectTabs
+            activeTab={activeTab}
+            onChange={handleTabChange}
+            counts={counts}
+            layoutId="allProjectsActiveTab"
+          />
+
+          {filteredProjects.length > 0 ? (
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            >
+              {filteredProjects.map((project, index) => (
+                <ProjectCard key={project.id} project={project} index={index} />
+              ))}
+            </motion.div>
+          ) : (
+            <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center max-w-xl mx-auto shadow-sm">
+              <p className="text-slate-900 font-bold mb-1">Documentation in progress</p>
+              <p className="text-slate-500 text-sm">
+                Hardware schematics, equations, and full engineering write-ups are being added next.
+              </p>
+            </div>
+          )}
         </div>
       </main>
       <Footer />
