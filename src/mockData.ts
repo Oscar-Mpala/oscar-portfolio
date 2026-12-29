@@ -496,8 +496,8 @@ export const initialProjectsData = [
     id: "eee3106-central-pivot",
     category: "hardware" as ProjectCategory,
     title: "Microcontroller-Controlled 3-Sector Central Pivot Irrigation System",
-    thumbnailUrl: "/projects/eee3106/oled-states.jpg",
-    gallery: ["/projects/eee3106/oled-states.jpg"],
+    thumbnailUrl: "/projects/eee3106/thumbnail.webp",
+    gallery: ["/projects/eee3106/thumbnail.webp"],
     shortDesc:
       "A non-blocking ATmega328P finite state machine supervising a 400 V three-phase reversing DOL motor starter with three-zone soil moisture hysteresis, 10 s spin-down protection, and live OLED telemetry.",
     longDesc: "",

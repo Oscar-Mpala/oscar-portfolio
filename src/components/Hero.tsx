@@ -11,17 +11,16 @@ export default function Hero({ title, subtitle }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center pt-24 pb-12 px-6"
+      className="relative min-h-[90svh] sm:min-h-screen flex items-center justify-center pt-20 pb-12 px-6"
     >
       <div className="container mx-auto text-center z-10">
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-xs sm:text-sm font-medium text-slate-500 mb-6 whitespace-nowrap"
+          className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-sky-50/90 border border-sky-200/80 text-sky-700 text-xs font-semibold mb-7 shadow-2xs whitespace-nowrap"
         >
-          Web <span className="text-slate-300 mx-1.5">·</span> Software{' '}
-          <span className="text-slate-300 mx-1.5">·</span> Embedded Systems
-        </motion.p>
+          Open for client projects
+        </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
