@@ -6,24 +6,41 @@ import Sitemap from 'vite-plugin-sitemap';
 
 export default defineConfig({
   plugins: [
-    react(), 
+    react(),
     tailwindcss(),
     Sitemap({
       hostname: 'https://oscarmpala.co.zw',
       dynamicRoutes: [
+        // ================= CORE PAGES =================
         '/',
         '/projects',
-        // Beautiful, SEO-friendly routes
+        '/research',
+
+        // ================= CLIENT WEBSITES =================
         '/project/tradeaxis',
         '/project/kova-solar',
+        '/project/calder-motor-works',
         '/project/nola-and-bloom',
+        '/project/maren-dental-clinic',
         '/project/crest-commercial',
         '/project/harrison-vance',
         '/project/zenith',
+
+        // ================= WEB APPS & TOOLS =================
         '/project/smart-closet-manager',
-        '/project/proflow'
-      ]
-    })
+        '/project/proflow',
+
+        // ================= ENGINEERING & HARDWARE =================
+        '/project/eee3106-central-pivot',
+        '/project/eee2206-lm35-monitor',
+        '/project/eee2256-fm-transmitter',
+        '/project/eee2106-traffic-controller',
+
+        // ================= RESEARCH & LAB NOTES (Sanity Slugs) =================
+        // Drop each published note here as '/research/<slug>'
+        '/research/bench-emi-mitigation-on-3-phase-contactor-drives',
+      ],
+    }),
   ],
   resolve: {
     alias: {
