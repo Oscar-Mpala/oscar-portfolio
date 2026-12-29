@@ -4,11 +4,17 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import ProjectCard from './ProjectCard';
 import ProjectTabs from './ProjectTabs';
-import { ProjectCategory } from '../mockData';
+import { type ProjectCategory } from '../mockData';
 
 interface ProjectsProps {
   projects: any[];
 }
+
+const VIEW_ALL_LABELS: Record<ProjectCategory, string> = {
+  website: 'View all client websites',
+  webapp: 'View all web apps',
+  hardware: 'View all engineering builds',
+};
 
 export default function Projects({ projects }: ProjectsProps) {
   const [activeTab, setActiveTab] = useState<ProjectCategory>('website');
@@ -18,7 +24,7 @@ export default function Projects({ projects }: ProjectsProps) {
     () => ({
       website: projects.filter((p) => (p.category ?? 'website') === 'website').length,
       webapp: projects.filter((p) => p.category === 'webapp').length,
-      hardware: projects.filter((p) => p.category === 'hardware').length
+      hardware: projects.filter((p) => p.category === 'hardware').length,
     }),
     [projects]
   );
@@ -34,15 +40,15 @@ export default function Projects({ projects }: ProjectsProps) {
     activeTab === 'website' ? '/projects' : `/projects?tab=${activeTab}`;
 
   return (
-    <section id="projects" className="py-20 relative">
-      <div className="container mx-auto px-6 relative z-10">
+    <section id="projects" className="py-20 relative scroll-mt-24">
+      <div className="container mx-auto px-6 max-w-6xl relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-10"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-4">
             Featured <span className="text-sky-600">Projects</span>
           </h2>
           <p className="text-slate-600 max-w-2xl mx-auto">
@@ -63,14 +69,14 @@ export default function Projects({ projects }: ProjectsProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-10"
+            className="grid grid-cols-1 lg:grid-cols-2 gap-8"
           >
             {featuredProjects.map((project, index) => (
               <ProjectCard key={project.id} project={project} index={index} />
             ))}
           </motion.div>
         ) : (
-          <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center max-w-xl mx-auto shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center max-w-xl mx-auto shadow-xs">
             <p className="text-slate-900 font-bold mb-1">Documentation in progress</p>
             <p className="text-slate-500 text-sm">
               Hardware schematics, equations, and full engineering write-ups are being added next.
@@ -79,16 +85,17 @@ export default function Projects({ projects }: ProjectsProps) {
         )}
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 text-center"
+          className="mt-12 text-center"
         >
           <Link
             to={viewAllHref}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-white border border-slate-200 hover:border-sky-300 text-slate-800 hover:text-sky-700 font-bold rounded-full transition-all shadow-sm hover:shadow-md hover:-translate-y-1"
+            className="inline-flex items-center gap-2 px-7 py-3.5 bg-white border border-slate-200 hover:border-sky-300 text-slate-800 hover:text-sky-700 text-sm font-semibold rounded-full transition-all shadow-xs hover:shadow-sm"
           >
-            View All Projects <ArrowRight className="w-5 h-5" />
+            <span>{VIEW_ALL_LABELS[activeTab]}</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </motion.div>
       </div>

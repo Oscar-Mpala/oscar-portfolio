@@ -1,5 +1,45 @@
 export type ProjectCategory = 'website' | 'webapp' | 'hardware';
 
+export type ProjectBuildType = 'Client Build' | 'Interactive Showcase' | 'Web App';
+
+export type PackageTier = 'starter' | 'professional' | 'premium';
+
+export interface PackageTierMeta {
+  id: PackageTier;
+  label: string;
+  priceRange: string;
+  description: string;
+}
+
+export const PACKAGE_TIERS: PackageTierMeta[] = [
+  {
+    id: 'starter',
+    label: 'Starter Tier',
+    priceRange: '$100',
+    description: 'Focused business landing pages and lead-capture sites built to establish credibility fast.'
+  },
+  {
+    id: 'professional',
+    label: 'Professional Tier',
+    priceRange: '$250',
+    description: 'Interactive service platforms with live USD quote estimators, booking workflows, and WhatsApp handoffs.'
+  },
+  {
+    id: 'premium',
+    label: 'Premium & Custom Tier',
+    priceRange: '$500+',
+    description: 'Multi-vendor marketplaces, searchable directories, and custom offline-first web applications.'
+  }
+];
+
+export interface ProjectCaseStudy {
+  bottleneck: string;
+  solution: string[];
+  localIntegration: string;
+  ctaLabel: string;
+  whatsappPrompt: string;
+}
+
 export interface ProjectCategoryMeta {
   id: ProjectCategory;
   label: string;
@@ -106,15 +146,28 @@ export const initialProjectsData = [
   {
     id: "tradeaxis",
     category: "website" as ProjectCategory,
-    title: "Trade Axis Ecommerce Multi-Vendor Marketplace",
+    packageTier: "premium" as PackageTier,
+    buildType: "Client Build" as ProjectBuildType,
+    title: "Trade Axis: Multi-Vendor E-Commerce Marketplace",
     thumbnailUrl: "/projects/tradeaxis/thumbnail.webp",
     gallery: [
       "/projects/tradeaxis/thumbnail.webp",
       "/projects/tradeaxis/gallery1.webp",
       "/projects/tradeaxis/gallery2.webp"
     ],
-    shortDesc: "A multi-vendor e-commerce marketplace featuring localized payment integrations and decentralized vendor management.",
-    longDesc: "Trade Axis is a comprehensive multi-vendor e-commerce platform designed to host multiple independent storefronts under one unified brand. The system utilizes Dokan and WooCommerce to empower vendors with individual frontend dashboards for managing inventory, dynamic shipping rules, and order fulfillment. The user interface is fully responsive, built with Elementor and the WoodMart theme. It also features a custom API integration with Paynow to securely process local Zimbabwean payment methods like EcoCash and Zimswitch, complete with automated commission splitting.",
+    shortDesc: "A multi-vendor marketplace with independent seller dashboards and Paynow checkout supporting EcoCash, Zimswitch, and automated commission splits.",
+    longDesc: "Trade Axis lets multiple independent sellers run their own storefronts under one marketplace. Built on WordPress, WooCommerce, and Dokan, each vendor gets a dedicated frontend dashboard to manage stock, shipping rules, and order fulfillment without touching the main admin panel. A custom Paynow API integration processes local Zimbabwean payment methods—including EcoCash and Zimswitch—and handles commission splitting automatically at checkout.",
+    caseStudy: {
+      bottleneck: "Multi-seller retail brands struggle to onboard independent vendors, split payouts accurately, and accept local Zimbabwean payments on one unified storefront.",
+      solution: [
+        "Built independent frontend vendor dashboards via Dokan so sellers manage stock, shipping rules, and orders without admin access.",
+        "Configured automated commission splitting at checkout across multiple storefronts.",
+        "Delivered a responsive multi-vendor catalog structured for mobile browsing."
+      ],
+      localIntegration: "Custom Paynow API integration processes EcoCash and Zimswitch natively alongside standard checkout.",
+      ctaLabel: "Explore Live Marketplace",
+      whatsappPrompt: "Hi Oscar, I saw Trade Axis on oscarmpala.co.zw and want to discuss a custom e-commerce or marketplace build."
+    } satisfies ProjectCaseStudy,
     techStack: ["WordPress", "WooCommerce", "Dokan", "Elementor", "Paynow API", "PHP"],
     briefDocUrl: "/projects/tradeaxis/tradeaxis-report.pdf",
     githubUrl: "",
@@ -123,6 +176,8 @@ export const initialProjectsData = [
   {
     id: "kova-solar",
     category: "website" as ProjectCategory,
+    packageTier: "professional" as PackageTier,
+    buildType: "Interactive Showcase" as ProjectBuildType,
     title: "Kova Solar: Residential Solar Lead-Gen Platform",
     thumbnailUrl: "/projects/kova-solar/thumbnail.webp",
     gallery: [
@@ -133,6 +188,17 @@ export const initialProjectsData = [
     ],
     shortDesc: "A lead-generating website and interactive USD solar sizing tool built to pre-qualify homeowners and turn browsers into ready-to-quote WhatsApp inquiries.",
     longDesc: "Built to show how service and engineering businesses can turn website visitors into pre-qualified leads, Kova Solar goes beyond a static digital brochure. Instead of asking homeowners to guess technical specs, an interactive sizing engine lets them tap the appliances they want powered during load-shedding—such as borehole pumps, fridges, Starlink, or geysers—to see a realistic inverter, LiFePO4 battery, and solar array recommendation with an estimated USD budget. A transparent breakdown drawer explains the sizing assumptions to build buyer confidence, while a filterable project gallery lets prospects inspect past builds and hardware specs. With one click, the calculated setup attaches straight to the quote form, delivering structured, ready-to-action briefs via WhatsApp or phone. Built with React, TypeScript, and Tailwind CSS, the site features a sticky mobile estimator bar and optimized WebP assets for fast loading on mobile data.",
+    caseStudy: {
+      bottleneck: "Homeowners shopping for backup power rarely know what inverter kVA or battery bank they need, leading to slow, unqualified sales inquiries.",
+      solution: [
+        "Built an interactive appliance selector covering fridges, borehole pumps, Starlink, and geysers.",
+        "Outputs a realistic inverter, LiFePO4 battery, and panel recommendation with a live USD budget and sizing assumptions drawer.",
+        "Added a filterable installations gallery and sticky mobile estimator bar."
+      ],
+      localIntegration: "Sized for Zimbabwean load-shedding profiles and attaches the calculated setup directly into a formatted +263 WhatsApp quote brief.",
+      ctaLabel: "Test the Live Solar Estimator",
+      whatsappPrompt: "Hi Oscar, I saw the Kova Solar demo on oscarmpala.co.zw and want to discuss a lead-gen site with a live USD estimator."
+    } satisfies ProjectCaseStudy,
     techStack: [
       "React",
       "TypeScript",
@@ -147,6 +213,8 @@ export const initialProjectsData = [
   {
     id: 'calder-motor-works',
     category: 'website' as ProjectCategory,
+    packageTier: 'professional' as PackageTier,
+    buildType: 'Interactive Showcase' as ProjectBuildType,
     title: 'Calder Motor Works: Auto Repair & Service Booking Platform',
     thumbnailUrl: '/projects/calder/hero.webp',
     gallery: [
@@ -162,6 +230,17 @@ export const initialProjectsData = [
       'A clean, conversion-focused website for an independent auto repair workshop in Msasa, Harare—featuring upfront USD service menus, a live repair estimator, and structured WhatsApp bay booking.',
     longDesc:
       'Built to show local workshops, mechanics, and service businesses how a clear, modern website turns hesitant browsers into confirmed bookings. Instead of forcing drivers into endless WhatsApp back-and-forth just to ask for basic pricing, Calder Motor Works pairs a fixed-menu Bento service grid with an interactive Repair Estimator that adjusts realistic USD ranges by vehicle class (Compact, Sedan/SUV, 4x4/Bakkie) and parts preference (Aftermarket vs. OEM/Genuine) while automatically preventing Minor/Major service double-billing. Once a driver locks their estimate, the Bay Booking form pre-fills their entire job sheet and generates a ready-to-send WhatsApp booking message with a reference number. Engineered with strict mobile ergonomics—including capped service cards, compact 2-column job chips, swipeable driver reviews, and a scroll-gated sticky mobile summary bar.',
+    caseStudy: {
+      bottleneck: 'Auto workshops lose hours answering routine pricing calls and WhatsApp messages while drivers hesitate to book without transparent estimates.',
+      solution: [
+        'Built a live Repair Estimator scaling USD ranges by vehicle class (Compact, Sedan/SUV, 4x4/Bakkie) and parts grade (Aftermarket vs. OEM).',
+        'Automatically prevents Minor and Major service double-billing inside the interactive job selector.',
+        'Pre-fills a Bay Booking job sheet with a generated reference number and scroll-gated mobile summary bar.'
+      ],
+      localIntegration: 'Tailored to Msasa, Harare workshop operations with upfront USD service menus and a one-tap +263 WhatsApp bay booking handoff.',
+      ctaLabel: 'Test the Live Repair Estimator',
+      whatsappPrompt: 'Hi Oscar, I saw the Calder Motor Works demo on oscarmpala.co.zw and want to discuss a service booking site for my business.'
+    } satisfies ProjectCaseStudy,
     techStack: [
       'React',
       'TypeScript',
@@ -176,7 +255,9 @@ export const initialProjectsData = [
   {
     id: 'nola-and-bloom',
     category: 'website' as ProjectCategory,
-    title: 'Nola & Bloom — Event Styling & Booking Studio',
+    packageTier: 'professional' as PackageTier,
+    buildType: 'Interactive Showcase' as ProjectBuildType,
+    title: 'Nola & Bloom: Event Styling & Booking Studio',
     thumbnailUrl: '/projects/nola-and-bloom/thumbnail.webp',
     gallery: [
       '/projects/nola-and-bloom/thumbnail.webp',
@@ -189,6 +270,17 @@ export const initialProjectsData = [
       'A service booking and instant USD quote web app built for a Bulawayo luxury picnic, room decor, and curated gifting studio—turning messy WhatsApp catalogue inquiries into pre-priced booking briefs.',
     longDesc:
       'Many local hospitality and event styling businesses lose bookings inside cluttered WhatsApp Business catalogues where flat-rate packages, per-guest minimums, delivery zones, and review screenshots are forced into a basic shopping cart. Nola & Bloom reimagines that workflow as a dedicated, conversion-focused service site.\n\nClients browse four clear service pillars—Intimate Tables for Two, Group Socials, Suite Styling & Sleepovers, and Curated Gifting—inspect exact package inclusions in a slide-over drawer, and build a live USD quote. The pricing engine automatically enforces per-guest minimums (4+, 5+, or 6+ guests), swaps event add-ons and delivery fees dynamically when switching to gift hampers, previews colour palettes live, flags short-notice bookings under 72 hours, and calculates the 50% booking deposit.\n\nInstead of forcing an unfamiliar checkout, one click generates a clean, itemized WhatsApp booking brief (or a custom inspo quote) ready to send directly to the studio—cutting out repetitive pricing DMs while keeping the WhatsApp closing workflow local businesses already rely on.',
+    caseStudy: {
+      bottleneck: 'Event stylists spend hours answering repetitive pricing, guest-minimum, and delivery-zone DMs before confirming a date.',
+      solution: [
+        'Built a live USD package builder across four service pillars with slide-over inclusion drawers and live colour-palette previews.',
+        'Automatically enforces per-guest minimums (4+, 5+, 6+), flags short-notice dates under 72 hours, and calculates the 50% deposit.',
+        'Dynamically calculates Bulawayo suburb setup and gift-hamper delivery zone fees.'
+      ],
+      localIntegration: 'Outputs a clean, itemized USD quote directly into +263 WhatsApp so clients lock in dates and 50% deposits without manual DM back-and-forth.',
+      ctaLabel: 'Test the Live Quote Builder',
+      whatsappPrompt: 'Hi Oscar, I saw the Nola & Bloom demo on oscarmpala.co.zw and want to discuss a booking and quote site for my studio.'
+    } satisfies ProjectCaseStudy,
     techStack: [
       'React',
       'TypeScript',
@@ -204,6 +296,8 @@ export const initialProjectsData = [
   {
     id: 'maren-dental-clinic',
     category: 'website' as ProjectCategory,
+    packageTier: 'professional' as PackageTier,
+    buildType: 'Interactive Showcase' as ProjectBuildType,
     title: 'Maren Dental: Private Clinic & Appointment Booking Platform',
     thumbnailUrl: '/projects/maren-dental/maren-dental-thumb.webp',
     gallery: [
@@ -219,6 +313,17 @@ export const initialProjectsData = [
       'A conversion-focused private dental practice platform for Harare patients featuring an interactive 5-card treatment deck, specialist bios, and a live USD/Medical Aid appointment scheduler with WhatsApp handoff.',
     longDesc:
       'Built to help private dental and medical clinics replace slow brochure sites with an immediate patient-booking engine. Maren Dental Clinic combines warm architectural photography and frosted-glass UI controls with practical local billing workflows: patients explore five core treatments through an interactive arched card fan (flattening into a swipeable carousel on mobile), inspect transparent USD starting fees, and pre-fill a live scheduler directly from any treatment or doctor card. The booking engine includes a same-day toothache emergency triage mode, Zimbabwean medical aid shortfall guidance (CIMAS, First Mutual, Generation Health, Alliance, PSMAS), a floating mobile booking dock, and a one-tap WhatsApp confirmation handoff with generated reference codes.',
+    caseStudy: {
+      bottleneck: 'Private clinics lose patients to static brochure websites that hide consultation fees and require phone calls just to request an appointment.',
+      solution: [
+        'Built an interactive 5-card treatment deck with transparent USD starting fees and specialist clinician profiles.',
+        'Pre-fills a live appointment scheduler from any treatment or doctor card, including a same-day emergency triage toggle.',
+        'Added a floating mobile booking dock for effortless scheduling on phones.'
+      ],
+      localIntegration: 'Built for Harare patients with Zimbabwean medical aid shortfall guidance (CIMAS, First Mutual, Generation Health, Alliance, PSMAS) and +263 WhatsApp booking confirmations.',
+      ctaLabel: 'Test the Live Appointment Scheduler',
+      whatsappPrompt: 'Hi Oscar, I saw the Maren Dental demo on oscarmpala.co.zw and want to discuss an appointment booking website.'
+    } satisfies ProjectCaseStudy,
     techStack: [
       'React',
       'TypeScript',
@@ -233,6 +338,8 @@ export const initialProjectsData = [
   {
     id: "crest-commercial",
     category: "website" as ProjectCategory,
+    packageTier: "premium" as PackageTier,
+    buildType: "Interactive Showcase" as ProjectBuildType,
     title: "Crest Commercial: Regional Real Estate Directory",
     thumbnailUrl: "/projects/crest-commercial/thumbnail.webp",
     gallery: [
@@ -240,8 +347,19 @@ export const initialProjectsData = [
       "/projects/crest-commercial/gallery-1.webp",
       "/projects/crest-commercial/gallery-2.webp"
     ],
-    shortDesc: "A premium, high-performance commercial real estate and logistics directory built for the SADC regional market.",
-    longDesc: "Crest Commercial is a bespoke frontend application designed for a luxury commercial property brokerage. Built entirely with React and Tailwind CSS, the UI embodies a 'Silent Authority' aesthetic—relying on crisp typography, custom 4:3 cinematic image ratios, and complex responsive margins rather than heavy colors. The architecture features full multi-page routing via React Router and a modular component structure. It was specifically engineered to showcase complex state management (filtering mock property data) while maintaining pixel-perfect mobile responsiveness and flawless z-index handling for overlapping UI elements.",
+    shortDesc: "A commercial property and logistics directory for SADC brokerages, featuring live multi-criteria listing filters and dedicated site specification pages.",
+    longDesc: "Built for commercial real estate and logistics brokerages whose buyers and corporate tenants need to shortlist warehouses, office parks, and industrial land without calling an agent for every spec sheet. Visitors filter listings in real time by property type, location, and scale, then open structured detail pages with full site specs and direct inquiry paths. Clean typography and 4:3 photography keep high-value listings easy to scan on both desktop monitors and mobile screens.",
+    caseStudy: {
+      bottleneck: "Commercial property brokerages force corporate tenants and investors to request static PDFs just to compare warehouse specs, floor areas, and locations.",
+      solution: [
+        "Built instant multi-criteria client-side filtering by property category, location, and scale.",
+        "Structured dedicated property specification pages with 4:3 architectural imagery and clear metric layouts.",
+        "Paired every listing with direct brokerage inquiry paths."
+      ],
+      localIntegration: "Designed around SADC commercial real estate and logistics corridors with lightweight routing for fast browsing on mobile data.",
+      ctaLabel: "Test the Live Property Filters",
+      whatsappPrompt: "Hi Oscar, I saw the Crest Commercial directory on oscarmpala.co.zw and want to discuss a searchable directory or listing platform."
+    } satisfies ProjectCaseStudy,
     techStack: ["React", "Tailwind CSS", "React Router", "Lucide Icons", "Vite"],
     briefDocUrl: "/projects/crest-commercial/crest-commercial-brief.pdf",
     githubUrl: "https://github.com/Oscar-Mpala/crest-commercial.git",
@@ -250,7 +368,9 @@ export const initialProjectsData = [
   {
     id: "smart-closet-manager",
     category: "webapp" as ProjectCategory,
-    title: "Smart Closet Manager",
+    packageTier: "premium" as PackageTier,
+    buildType: "Web App" as ProjectBuildType,
+    title: "Smart Closet Manager: Offline-First Wardrobe PWA",
     thumbnailUrl: "/projects/closet-app/thumbnail.webp",
     gallery: [
       "/projects/closet-app/thumbnail.webp",
@@ -258,8 +378,19 @@ export const initialProjectsData = [
       "/projects/closet-app/canvas-builder.webp",
       "/projects/closet-app/calendar-sync.webp",
     ],
-    shortDesc: "An offline-first progressive web app for personal wardrobe management, featuring algorithmic outfit generation and seamless cloud synchronization.",
-    longDesc: "This is a custom-built, offline-first Progressive Web App designed to completely digitize personal wardrobe management. Engineered with React and Tailwind CSS, the UI embraces a highly responsive, minimalist 'glassmorphism' aesthetic that keeps clothing photography as the focal point through strict 1:1 aspect ratios. Under the hood, it leverages Dexie.js for lightning-fast local IndexedDB storage, paired with a custom Firebase syncing engine that utilizes 'tombstone' logic for flawless offline-to-online data resolution. Core features include a smart algorithmic outfit generator, interactive calendar logging, and automated laundry state tracking.",
+    shortDesc: "An installable offline-first wardrobe PWA with a drag-and-drop outfit canvas, algorithmic outfit suggestions, calendar wear-logging, and automatic laundry tracking.",
+    longDesc: "An installable Progressive Web App that turns a physical wardrobe into a searchable daily planner—and keeps working without mobile data or Wi-Fi. Users catalogue items in a 1:1 photo grid, assemble looks on an interactive outfit canvas, generate outfit suggestions, log daily wear to a calendar, and track what needs washing. Local IndexedDB storage (Dexie.js) keeps every screen instant offline, while a custom Firebase sync layer reconciles edits and deletions cleanly once the device reconnects.",
+    caseStudy: {
+      bottleneck: "Most inventory and daily-planning web apps stall or lose user edits the moment mobile data drops.",
+      solution: [
+        "Built an installable offline-first PWA backed by local IndexedDB storage (Dexie.js) for instant reads and writes.",
+        "Added a drag-and-drop outfit canvas, algorithmic outfit suggestions, calendar logging, and automatic laundry tracking.",
+        "Engineered a custom Firebase cloud sync engine that reconciles edits and deletions cleanly on reconnect."
+      ],
+      localIntegration: "Offline-first persistence keeps the app fully usable during intermittent Zimbabwean mobile data or power outages, syncing automatically once signal returns.",
+      ctaLabel: "Try the Offline Wardrobe App",
+      whatsappPrompt: "Hi Oscar, I saw Smart Closet Manager on oscarmpala.co.zw and want to discuss building a custom web app or offline-first PWA."
+    } satisfies ProjectCaseStudy,
     techStack: [
       "React",
       "Tailwind CSS",
@@ -275,6 +406,8 @@ export const initialProjectsData = [
   {
     id: "harrison-vance",
     category: "website" as ProjectCategory,
+    packageTier: "starter" as PackageTier,
+    buildType: "Interactive Showcase" as ProjectBuildType,
     title: "Harrison & Vance Legal: Corporate Landing Page",
     thumbnailUrl: "/projects/hv-lawfirm/thumbnail.webp",
     gallery: [
@@ -282,8 +415,19 @@ export const initialProjectsData = [
       "/projects/hv-lawfirm/gallery-1.webp",
       "/projects/hv-lawfirm/gallery-2.webp"
     ],
-    shortDesc: "A high-converting, corporate lead-generation landing page built to establish immense trust and convert visitors into qualified legal clients.",
-    longDesc: "Harrison & Vance is a premium, minimalist front-end web application engineered for elite corporate service providers. Built using Next.js and Tailwind CSS, the architecture prioritizes blazing-fast page load speeds, flawless mobile responsiveness, and high-impact SEO metrics. The design features a high-contrast dark navy header section, dynamic service grids, interactive floating trust metrics, and a strictly validated confidential case evaluation form designed to maximize lead conversion.",
+    shortDesc: "A lead-generation site for corporate law firms featuring structured practice-area breakdowns and a validated confidential case evaluation form.",
+    longDesc: "Designed for corporate law firms and B2B advisory practices that lose qualified inquiries to cluttered brochure sites. The page walks prospective clients through practice areas, firm track-record metrics, and clear consultation steps before leading into a validated confidential case evaluation form that captures structured inquiry details upfront. Built with Next.js and TypeScript for fast mobile loading and clean search indexing.",
+    caseStudy: {
+      bottleneck: "B2B advisory and law firms lose high-value inquiries when generic brochure sites fail to communicate practice focus or capture structured case details upfront.",
+      solution: [
+        "Organized corporate practice areas, firm credentials, and consultation steps into a clear executive landing page.",
+        "Built a validated confidential case evaluation form to pre-qualify leads before the first call.",
+        "Engineered with Next.js and TypeScript for fast mobile loading and clean search indexing."
+      ],
+      localIntegration: "Built for regional corporate retainers and B2B advisory practices with direct email and WhatsApp consultation follow-up.",
+      ctaLabel: "Test the Case Evaluation Flow",
+      whatsappPrompt: "Hi Oscar, I saw the Harrison & Vance demo on oscarmpala.co.zw and want to discuss a Starter-tier business landing page."
+    } satisfies ProjectCaseStudy,
     techStack: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Lucide React"],
     briefDocUrl: "",
     githubUrl: "https://github.com/Oscar-Mpala/harrisonvance-law-landingpage.git",
@@ -292,15 +436,28 @@ export const initialProjectsData = [
   {
     id: "zenith",
     category: "website" as ProjectCategory,
-    title: "ZENITH — Premium Mechanical Keyboard E-Commerce",
+    packageTier: "professional" as PackageTier,
+    buildType: "Interactive Showcase" as ProjectBuildType,
+    title: "ZENITH: Mechanical Keyboard E-Commerce Storefront",
     thumbnailUrl: "/projects/zenith/thumbnail.webp",
     gallery: [
       "/projects/zenith/thumbnail.webp",
       "/projects/zenith/gallery-1.webp",
       "/projects/zenith/gallery-2.webp"
     ],
-    shortDesc: "A premium, highly stylized niche e-commerce storefront for custom mechanical keyboards.",
-    longDesc: "ZENITH is a sleek, dark-theme e-commerce frontend tailored for mechanical keyboard enthusiasts. It features a responsive product gallery showcasing curated hardware like the Portal-65 Gasket Kit and Cyberpunk Laser Keycaps. The application utilizes the React Context API for robust shopping cart state management, alongside Tailwind CSS for its premium grid and flexbox layouts. It includes simulated checkout processes, dynamic filtering, and strict form validation to ensure a seamless premium shopping experience.",
+    shortDesc: "A direct-to-consumer storefront for custom mechanical keyboards, featuring live catalog filtering, a working shopping cart, and a validated checkout flow.",
+    longDesc: "A dark-theme online storefront built for specialty hardware brands selling configurable kits and accessories such as the Portal-65 Gasket Kit and keycap sets. Shoppers filter products dynamically by category, manage quantities in a persistent shopping cart, and step through a validated checkout flow—demonstrating how niche retail brands can present technical product specs cleanly without heavy e-commerce templates.",
+    caseStudy: {
+      bottleneck: "Specialty retail and hardware brands often get stuck in bloated store templates that hide technical specs and slow down product browsing.",
+      solution: [
+        "Built a dark-theme product storefront with live category filtering for configurable kits and accessories.",
+        "Implemented a persistent React Context shopping cart with instant quantity and total calculations.",
+        "Added a validated checkout flow tailored to niche direct-to-consumer retail."
+      ],
+      localIntegration: "Lightweight storefront architecture ready to connect to Paynow, EcoCash, or WhatsApp order confirmation for local retailers.",
+      ctaLabel: "View Storefront Specs",
+      whatsappPrompt: "Hi Oscar, I saw the ZENITH storefront on oscarmpala.co.zw and want to discuss an online shop for my products."
+    } satisfies ProjectCaseStudy,
     techStack: ["React", "Tailwind CSS", "Context API", "Lucide React"],
     briefDocUrl: "/projects/zenith/zenith-brief.pdf",
     githubUrl: "https://github.com/Oscar-Mpala/zenith-mechanical-keyboards-ecommerce.git",
@@ -309,14 +466,27 @@ export const initialProjectsData = [
   {
     id: "proflow",
     category: "webapp" as ProjectCategory,
-    title: "ProFlow Enterprise (Project Management Tool)",
+    packageTier: "professional" as PackageTier,
+    buildType: "Web App" as ProjectBuildType,
+    title: "ProFlow Enterprise: Drag-and-Drop Kanban Board",
     thumbnailUrl: "/projects/proflow/thumbnail.webp",
     gallery: [
       "/projects/proflow/thumbnail.webp",
       "/projects/proflow/dashboard.webp"
     ],
-    shortDesc: "A clean, enterprise-grade drag-and-drop Kanban board for project management.",
-    longDesc: "ProFlow Enterprise is a robust project management tool built with a professional, highly accessible design language. It features a fully functional drag-and-drop interface utilizing React and @dnd-kit, allowing users to effortlessly move tasks between 'To Do', 'In Progress', and 'Done' states. The application strictly adheres to a clean enterprise aesthetic using Tailwind CSS utility classes, completely avoiding flashy trends in favor of functional clarity. It also includes custom hooks for localStorage state persistence to ensure task data remains intact across browser sessions.",
+    shortDesc: "A lightweight team task board with drag-and-drop workflow columns (To Do, In Progress, Done) and automatic browser persistence.",
+    longDesc: "A focused Kanban workspace built for teams that want clear task visibility without paying for bloated project management suites. Users create, organize, and drag tasks smoothly across To Do, In Progress, and Done columns via @dnd-kit, with every board state saved automatically to localStorage so work stays intact across browser sessions.",
+    caseStudy: {
+      bottleneck: "Small teams often pay for complex project management suites when they only need a fast, clear board to track active deliverables.",
+      solution: [
+        "Built a drag-and-drop Kanban board using @dnd-kit across To Do, In Progress, and Done columns.",
+        "Added automatic localStorage persistence so boards stay intact across refreshes without login friction.",
+        "Kept the interface distraction-free for rapid daily task updates."
+      ],
+      localIntegration: "Zero-latency client-side workflow that stays responsive on low-bandwidth connections and can extend into a multi-user backend.",
+      ctaLabel: "View Board Architecture",
+      whatsappPrompt: "Hi Oscar, I saw ProFlow Enterprise on oscarmpala.co.zw and want to discuss a custom internal tool or dashboard."
+    } satisfies ProjectCaseStudy,
     techStack: ["React", "Tailwind CSS", "@dnd-kit", "localStorage"],
     briefDocUrl: "/projects/proflow/proflow-brief.pdf",
     githubUrl: "",

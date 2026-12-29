@@ -2,12 +2,32 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ProjectCategory } from '../mockData';
+import type { PackageTier, ProjectBuildType, ProjectCategory } from '../mockData';
+
+const TIER_STYLES: Record<PackageTier, { label: string; className: string }> = {
+  starter: {
+    label: 'Starter',
+    className:
+      'bg-slate-100 text-slate-700 border-slate-200/90 hover:bg-slate-200/70',
+  },
+  professional: {
+    label: 'Professional',
+    className:
+      'bg-sky-50 text-sky-700 border-sky-200/80 hover:bg-sky-100/80',
+  },
+  premium: {
+    label: 'Premium',
+    className:
+      'bg-slate-900 text-white border-slate-900 hover:bg-slate-800',
+  },
+};
 
 interface ProjectCardProps {
   project: {
     id: string | number;
     category?: ProjectCategory;
+    packageTier?: PackageTier;
+    buildType?: ProjectBuildType;
     title: string;
     shortDesc: string;
     techStack: string[];
@@ -20,17 +40,23 @@ interface ProjectCardProps {
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
   const hasLiveUrl = Boolean(project.liveUrl?.trim());
   const isHardware = project.category === 'hardware';
+  const tierBadge =
+    !isHardware && project.packageTier ? TIER_STYLES[project.packageTier] : null;
 
   const primaryLabel = isHardware
-    ? hasLiveUrl ? 'Read Docs' : 'View Documentation'
-    : hasLiveUrl ? 'Case Study' : 'View Case Study';
+    ? hasLiveUrl
+      ? 'Read Docs'
+      : 'View Documentation'
+    : hasLiveUrl
+      ? 'Case Study'
+      : 'View Case Study';
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
+      transition={{ delay: Math.min(index, 5) * 0.06 }}
       className="h-full"
     >
       <motion.div whileHover="hover" initial="initial" className="h-full">
@@ -48,7 +74,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             <motion.div
               variants={{
                 initial: { opacity: 0 },
-                hover: { opacity: 1 }
+                hover: { opacity: 1 },
               }}
               transition={{ duration: 0.3 }}
               className="absolute inset-0 bg-slate-900/40 z-20 flex items-center justify-center backdrop-blur-sm pointer-events-none px-4"
@@ -56,7 +82,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
               <motion.div
                 variants={{
                   initial: { y: 20, pointerEvents: 'none' as const },
-                  hover: { y: 0, pointerEvents: 'auto' as const }
+                  hover: { y: 0, pointerEvents: 'auto' as const },
                 }}
                 transition={{ duration: 0.3, ease: 'easeOut' }}
                 className={
@@ -88,7 +114,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             <motion.img
               variants={{
                 initial: { scale: 1 },
-                hover: { scale: 1.05 }
+                hover: { scale: 1.05 },
               }}
               transition={{ duration: 0.5, ease: 'easeOut' }}
               src={project.thumbnailUrl}
@@ -99,17 +125,30 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           </div>
 
           {/* Content Section */}
-          <div className="p-8 flex-1 flex flex-col">
+          <div className="p-7 sm:p-8 flex-1 flex flex-col">
+            {tierBadge && (
+              <div className="mb-3 flex items-center gap-2">
+                <Link
+                  to="/#pricing"
+                  title={`Compare ${tierBadge.label} tier details`}
+                  className={`relative z-20 inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border transition-colors ${tierBadge.className}`}
+                >
+                  {tierBadge.label}
+                </Link>
+              </div>
+            )}
+
             <motion.h3
               variants={{
                 initial: { color: '#0f172a' },
-                hover: { color: '#0284c7' }
+                hover: { color: '#0284c7' },
               }}
               transition={{ duration: 0.2 }}
-              className="text-2xl font-bold mb-3"
+              className="text-2xl font-bold mb-3 leading-snug"
             >
               {project.title}
             </motion.h3>
+
             <p className="text-slate-600 mb-6 leading-relaxed flex-1">
               {project.shortDesc}
             </p>

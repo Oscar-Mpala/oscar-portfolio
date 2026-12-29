@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import MathBlock from './MathBlock';
 import ImageLightbox, { type LightboxImage } from './ImageLightbox';
 import type { HardwareArticleData, HardwareFigure } from '../mockData';
@@ -33,12 +34,28 @@ function FormattedCaption({ text }: { text: string }) {
   );
 }
 
+function SectionKicker({ kicker }: { kicker: string }) {
+  const parts = kicker.split('·').map((p) => p.trim());
+  if (parts.length >= 2) {
+    return (
+      <p className="text-xs font-medium text-slate-500 mb-2 flex items-center gap-2">
+        <span className="font-semibold text-sky-600 tabular-nums">{parts[0]}</span>
+        <span className="text-slate-300">·</span>
+        <span>{parts.slice(1).join(' · ')}</span>
+      </p>
+    );
+  }
+  return <p className="text-xs font-medium text-slate-500 mb-2">{kicker}</p>;
+}
+
 function FigureBlock({
   figure,
   onZoom,
+  isPaired = false,
 }: {
   figure: HardwareFigure;
   onZoom: () => void;
+  isPaired?: boolean;
 }) {
   const [imgError, setImgError] = useState(false);
 
@@ -57,13 +74,15 @@ function FigureBlock({
             src={figure.src}
             alt={figure.alt}
             onError={() => setImgError(true)}
-            className="w-full h-auto max-h-[520px] object-contain bg-white rounded border border-slate-200/60 mx-auto transition-opacity duration-200 group-hover:opacity-95"
+            className={`w-full object-contain bg-white rounded border border-slate-200/60 mx-auto transition-opacity duration-200 group-hover:opacity-95 ${
+              isPaired ? 'h-auto md:h-[290px]' : 'h-auto max-h-[520px]'
+            }`}
             referrerPolicy="no-referrer"
           />
         ) : (
           <div className="aspect-video w-full flex flex-col items-center justify-center p-6 text-center bg-white/80 rounded border border-dashed border-slate-200">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-              Figure Pending
+            <span className="text-xs font-medium text-slate-400">
+              Figure pending
             </span>
             <code className="mt-1.5 text-xs font-mono text-slate-500 break-all">
               public{figure.src}
@@ -98,9 +117,9 @@ function ReportPreviewCard({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Open full PDF report for ${title}`}
-      className="hidden md:flex flex-col items-center group w-[168px] shrink-0"
+      className="hidden md:flex flex-col items-center group w-[164px] shrink-0"
     >
-      <div className="relative w-[168px] aspect-[1/1.414] rounded-md border border-slate-200 bg-white shadow-sm overflow-hidden transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-md group-hover:border-sky-300">
+      <div className="relative w-[164px] aspect-[1/1.414] rounded-md border border-slate-200 bg-white shadow-sm overflow-hidden transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-md group-hover:border-sky-300">
         {showCover ? (
           <img
             src={coverUrl}
@@ -112,17 +131,17 @@ function ReportPreviewCard({
           <div className="w-full h-full p-4 flex flex-col justify-between bg-white text-left">
             <div className="space-y-1.5">
               <div className="h-1 w-8 bg-sky-600/80 rounded-full" />
-              <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-slate-400 pt-1">
-                Technical Report
+              <p className="text-[10px] font-medium text-slate-400 pt-1">
+                Technical report
               </p>
               <p className="text-[11px] font-bold text-slate-800 leading-snug line-clamp-4">
                 {title}
               </p>
             </div>
             <div className="space-y-1 border-t border-slate-100 pt-2">
-              <p className="text-[9px] text-slate-400">{date}</p>
-              <p className="text-[9px] font-semibold uppercase tracking-wider text-sky-700">
-                PDF Document
+              <p className="text-[10px] text-slate-400">{date}</p>
+              <p className="text-[10px] font-semibold text-sky-700">
+                PDF document
               </p>
             </div>
           </div>
@@ -130,8 +149,9 @@ function ReportPreviewCard({
         <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/5 transition-colors pointer-events-none" />
       </div>
 
-      <span className="mt-2.5 text-xs font-semibold text-sky-700 group-hover:text-sky-900 underline decoration-sky-300 underline-offset-4 transition-colors">
-        Full report (PDF) ↗
+      <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-sky-700 group-hover:text-sky-900 underline decoration-sky-300 underline-offset-4 transition-colors">
+        <span>Full report (PDF)</span>
+        <ArrowUpRight className="w-3.5 h-3.5" />
       </span>
     </a>
   );
@@ -165,7 +185,7 @@ export default function HardwareArticle({ project, backHref }: HardwareArticlePr
 
   return (
     <main className="flex-1 relative z-10">
-      {/* ================= BLUEPRINT HEADER BAND (880px Rail) ================= */}
+      {/* Blueprint Header Band */}
       <motion.header
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -175,23 +195,28 @@ export default function HardwareArticle({ project, backHref }: HardwareArticlePr
         <div className="max-w-[880px] mx-auto">
           <Link
             to={backHref}
-            className="inline-block text-sm font-medium text-slate-500 hover:text-slate-900 mb-6 sm:mb-7 transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900 mb-6 sm:mb-7 transition-colors"
           >
-            ← Back to Engineering
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Engineering</span>
           </Link>
 
           <div
             className={
               hasReport
-                ? 'grid grid-cols-1 md:grid-cols-[1fr_168px] gap-8 lg:gap-12 items-start'
+                ? 'grid grid-cols-1 md:grid-cols-[1fr_164px] gap-8 lg:gap-12 items-start'
                 : 'block'
             }
           >
-            {/* Left Column: Domain Eyebrow, Title, Abstract & Role/Oversight */}
+            {/* Left Column: Domain Badge, Title, Abstract & Role/Oversight */}
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 mb-3">
-                {article.domain || 'Hardware & Systems'} · {article.date}
-              </p>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-3.5">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/90 text-slate-700 font-medium border border-slate-200/90">
+                  {article.domain || 'Hardware & Systems'}
+                </span>
+                <span className="text-slate-300">·</span>
+                <span>{article.date}</span>
+              </div>
 
               <h1 className="text-3xl sm:text-[2.45rem] font-bold text-slate-900 tracking-tight leading-[1.15] mb-4">
                 {project.title}
@@ -201,7 +226,7 @@ export default function HardwareArticle({ project, backHref }: HardwareArticlePr
                 {article.subtitle}
               </p>
 
-              <div className="text-sm text-slate-500 space-y-1">
+              <div className="text-sm text-slate-500 space-y-0.5">
                 {(article.role || article.author) && (
                   <p className="text-slate-800 font-medium">
                     {article.role || article.author}
@@ -221,9 +246,10 @@ export default function HardwareArticle({ project, backHref }: HardwareArticlePr
                       href={project.briefDocUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="md:hidden text-sm font-semibold text-sky-700 hover:text-sky-900 underline decoration-sky-300 underline-offset-4 transition-colors"
+                      className="md:hidden inline-flex items-center gap-1 text-sm font-semibold text-sky-700 hover:text-sky-900 underline decoration-sky-300 underline-offset-4 transition-colors"
                     >
-                      Open full report (PDF) ↗
+                      <span>Open full report (PDF)</span>
+                      <ArrowUpRight className="w-4 h-4" />
                     </a>
                   )}
                   {hasGithub && (
@@ -231,9 +257,10 @@ export default function HardwareArticle({ project, backHref }: HardwareArticlePr
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-semibold text-slate-700 hover:text-slate-950 underline decoration-slate-300 underline-offset-4 transition-colors"
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-slate-950 underline decoration-slate-300 underline-offset-4 transition-colors"
                     >
-                      Firmware &amp; schematics ↗
+                      <span>Firmware &amp; schematics</span>
+                      <ArrowUpRight className="w-4 h-4" />
                     </a>
                   )}
                 </div>
@@ -253,18 +280,18 @@ export default function HardwareArticle({ project, backHref }: HardwareArticlePr
         </div>
       </motion.header>
 
-      {/* ================= FULL-BLEED WHITE READING CANVAS (880px Rail) ================= */}
+      {/* Full-Bleed White Reading Canvas */}
       <article className="w-full bg-white border-t border-slate-200 px-5 sm:px-6 pt-8 pb-20 sm:pt-10 sm:pb-24">
         <div className="max-w-[880px] mx-auto">
-          {/* Specs Metadata Strip */}
+          {/* Quiet Specs Metadata Strip */}
           {article.specs.length > 0 && (
             <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 pb-8 border-b border-slate-200">
               {article.specs.map((spec) => (
                 <div key={spec.label}>
-                  <dt className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-400">
+                  <dt className="text-xs font-medium text-slate-400">
                     {spec.label}
                   </dt>
-                  <dd className="text-[13.5px] font-semibold text-slate-900 mt-1 leading-snug tabular-nums">
+                  <dd className="text-[14px] font-semibold text-slate-900 mt-0.5 leading-snug tabular-nums">
                     {spec.value}
                   </dd>
                 </div>
@@ -278,11 +305,7 @@ export default function HardwareArticle({ project, backHref }: HardwareArticlePr
               <section key={section.id} id={section.id} className="scroll-mt-28">
                 {/* Left-Aligned Prose Column (740px on Shared 880px Left Edge) */}
                 <div className="max-w-[740px]">
-                  {section.kicker && (
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400 mb-2">
-                      {section.kicker}
-                    </p>
-                  )}
+                  {section.kicker && <SectionKicker kicker={section.kicker} />}
 
                   <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-4">
                     {section.title}
@@ -329,6 +352,7 @@ export default function HardwareArticle({ project, backHref }: HardwareArticlePr
                       <FigureBlock
                         key={fig.src + fig.caption}
                         figure={fig}
+                        isPaired={section.figures?.length === 2}
                         onZoom={() => openFigure(fig)}
                       />
                     ))}
@@ -339,22 +363,22 @@ export default function HardwareArticle({ project, backHref }: HardwareArticlePr
                 {section.tables &&
                   section.tables.map((table) => (
                     <div key={table.title} className="mt-9">
-                      <div className="flex items-baseline justify-between gap-4 mb-2.5">
-                        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
+                      <div className="flex items-baseline justify-between gap-4 mb-3">
+                        <p className="text-sm font-semibold text-slate-900">
                           {table.title}
                         </p>
-                        <span className="sm:hidden text-[11px] font-medium text-slate-400 shrink-0">
+                        <span className="sm:hidden text-xs font-medium text-slate-400 shrink-0">
                           Swipe →
                         </span>
                       </div>
-                      <div className="overflow-x-auto -mx-5 px-5 sm:mx-0 sm:px-0">
-                        <table className="w-full min-w-[540px] text-left text-[13.5px] border-collapse border-t-[1.5px] border-b-[1.5px] border-slate-800 tabular-nums">
+                      <div className="w-full overflow-x-auto pb-1">
+                        <table className="w-full min-w-[520px] text-left text-[13.5px] border-collapse border-t-[1.5px] border-b-[1.5px] border-slate-800 tabular-nums">
                           <thead>
                             <tr className="border-b border-slate-300">
                               {table.headers.map((header) => (
                                 <th
                                   key={header}
-                                  className="py-2.5 pr-4 first:pl-0 last:pr-0 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 whitespace-nowrap"
+                                  className="py-2.5 pr-4 first:pl-0 last:pr-0 text-xs font-semibold text-slate-500 whitespace-nowrap"
                                 >
                                   {header}
                                 </th>
@@ -392,8 +416,8 @@ export default function HardwareArticle({ project, backHref }: HardwareArticlePr
                         callout.tone === 'warning'
                           ? 'border-amber-600/60'
                           : callout.tone === 'success'
-                          ? 'border-sky-600/60'
-                          : 'border-slate-400';
+                            ? 'border-sky-600/60'
+                            : 'border-slate-300';
 
                       return (
                         <aside
@@ -415,11 +439,11 @@ export default function HardwareArticle({ project, backHref }: HardwareArticlePr
             ))}
           </div>
 
-          {/* Quiet Document Colophon (Tools + Team Attribution & Academic Record) */}
+          {/* Quiet Document Colophon */}
           <footer className="mt-14 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-xs text-slate-500">
             <div className="space-y-1.5 leading-relaxed">
               <p>
-                <span className="font-semibold text-slate-700">Hardware &amp; Tools: </span>
+                <span className="font-semibold text-slate-700">Hardware &amp; tools: </span>
                 {project.techStack.join(' · ')}
               </p>
               {article.credits && (
@@ -435,9 +459,10 @@ export default function HardwareArticle({ project, backHref }: HardwareArticlePr
                 href={project.briefDocUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-sky-700 hover:text-sky-900 underline decoration-sky-300 underline-offset-4 whitespace-nowrap shrink-0 transition-colors"
+                className="inline-flex items-center gap-1 font-semibold text-sky-700 hover:text-sky-900 underline decoration-sky-300 underline-offset-4 whitespace-nowrap shrink-0 transition-colors"
               >
-                Full Report (PDF) ↗
+                <span>Full Report (PDF)</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             )}
           </footer>

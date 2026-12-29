@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -70,9 +71,9 @@ function ReportPreviewCard({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Open full PDF report for ${title}`}
-      className="hidden md:flex flex-col items-center group w-[168px] shrink-0"
+      className="hidden md:flex flex-col items-center group w-[164px] shrink-0"
     >
-      <div className="relative w-[168px] aspect-[1/1.414] rounded-md border border-slate-200 bg-white shadow-sm overflow-hidden transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-md group-hover:border-sky-300">
+      <div className="relative w-[164px] aspect-[1/1.414] rounded-md border border-slate-200 bg-white shadow-sm overflow-hidden transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-md group-hover:border-sky-300">
         {showCover ? (
           <img
             src={coverUrl}
@@ -85,17 +86,17 @@ function ReportPreviewCard({
           <div className="w-full h-full p-4 flex flex-col justify-between bg-white text-left">
             <div className="space-y-1.5">
               <div className="h-1 w-8 bg-sky-600/80 rounded-full" />
-              <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-slate-400 pt-1">
-                Technical Note
+              <p className="text-[10px] font-medium text-slate-400 pt-1">
+                Technical note
               </p>
               <p className="text-[11px] font-bold text-slate-800 leading-snug line-clamp-4">
                 {title}
               </p>
             </div>
             <div className="space-y-1 border-t border-slate-100 pt-2">
-              <p className="text-[9px] text-slate-400">{date}</p>
-              <p className="text-[9px] font-semibold uppercase tracking-wider text-sky-700">
-                PDF Document
+              <p className="text-[10px] text-slate-400">{date}</p>
+              <p className="text-[10px] font-semibold text-sky-700">
+                PDF document
               </p>
             </div>
           </div>
@@ -103,8 +104,9 @@ function ReportPreviewCard({
         <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/5 transition-colors pointer-events-none" />
       </div>
 
-      <span className="mt-2.5 text-xs font-semibold text-sky-700 group-hover:text-sky-900 underline decoration-sky-300 underline-offset-4 transition-colors">
-        Full report (PDF) ↗
+      <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-sky-700 group-hover:text-sky-900 underline decoration-sky-300 underline-offset-4 transition-colors">
+        <span>Full report (PDF)</span>
+        <ArrowUpRight className="w-3.5 h-3.5" />
       </span>
     </a>
   );
@@ -263,7 +265,7 @@ export default function ResearchDetail({ siteInfo }: ResearchDetailProps) {
       <Navbar siteInfo={siteInfo} />
 
       <main className="flex-1 relative z-10">
-        {/* ================= BLUEPRINT HEADER BAND (880px Rail) ================= */}
+        {/* Blueprint Header Band */}
         <motion.header
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -273,14 +275,15 @@ export default function ResearchDetail({ siteInfo }: ResearchDetailProps) {
           <div className="max-w-[880px] mx-auto">
             <Link
               to="/research"
-              className="inline-block text-sm font-medium text-slate-500 hover:text-slate-900 mb-6 sm:mb-7 transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900 mb-6 sm:mb-7 transition-colors"
             >
-              ← Back to Research
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back to Research</span>
             </Link>
 
             {loading ? (
               <div className="animate-pulse space-y-4 max-w-[660px]">
-                <div className="h-3 w-44 bg-slate-300/70 rounded" />
+                <div className="h-4 w-44 bg-slate-300/70 rounded" />
                 <div className="h-9 w-5/6 bg-slate-300/70 rounded" />
                 <div className="h-4 w-full bg-slate-200 rounded" />
                 <div className="h-4 w-3/4 bg-slate-200 rounded" />
@@ -298,14 +301,18 @@ export default function ResearchDetail({ siteInfo }: ResearchDetailProps) {
               <div
                 className={
                   hasPdf
-                    ? 'grid grid-cols-1 md:grid-cols-[1fr_168px] gap-8 lg:gap-12 items-start'
+                    ? 'grid grid-cols-1 md:grid-cols-[1fr_164px] gap-8 lg:gap-12 items-start'
                     : 'block'
                 }
               >
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 mb-3">
-                    {note.domain || 'Research Note'} · {formatMonthYear(note.publishedAt)}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-3.5">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/90 text-slate-700 font-medium border border-slate-200/90">
+                      {note.domain || 'Research Note'}
+                    </span>
+                    <span className="text-slate-300">·</span>
+                    <span>{formatMonthYear(note.publishedAt)}</span>
+                  </div>
 
                   <h1 className="text-3xl sm:text-[2.45rem] font-bold text-slate-900 tracking-tight leading-[1.15] mb-4">
                     {note.title}
@@ -318,7 +325,7 @@ export default function ResearchDetail({ siteInfo }: ResearchDetailProps) {
                   )}
 
                   {(note.role || note.supervision) && (
-                    <div className="text-sm text-slate-500 space-y-1">
+                    <div className="text-sm text-slate-500 space-y-0.5">
                       {note.role && (
                         <p className="text-slate-800 font-medium">{note.role}</p>
                       )}
@@ -334,9 +341,10 @@ export default function ResearchDetail({ siteInfo }: ResearchDetailProps) {
                         href={note.pdfUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-semibold text-sky-700 hover:text-sky-900 underline decoration-sky-300 underline-offset-4 transition-colors"
+                        className="inline-flex items-center gap-1 text-sm font-semibold text-sky-700 hover:text-sky-900 underline decoration-sky-300 underline-offset-4 transition-colors"
                       >
-                        Open full report (PDF) ↗
+                        <span>Open full report (PDF)</span>
+                        <ArrowUpRight className="w-4 h-4" />
                       </a>
                     </div>
                   )}
@@ -355,47 +363,33 @@ export default function ResearchDetail({ siteInfo }: ResearchDetailProps) {
           </div>
         </motion.header>
 
-        {/* ================= FULL-BLEED WHITE READING CANVAS ================= */}
+        {/* Full-Bleed White Reading Canvas */}
         {!loading && note && (
           <article className="w-full bg-white border-t border-slate-200 px-5 sm:px-6 pt-8 pb-20 sm:pt-10 sm:pb-24">
             <div className="max-w-[880px] mx-auto">
-              {/* Metadata Strip (Matches HardwareArticle Specs Strip) */}
-              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 pb-8 border-b border-slate-200">
+              {/* Quiet 3-Column Metadata Strip */}
+              <dl className="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-4 pb-8 border-b border-slate-200">
                 <div>
-                  <dt className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-400">
-                    Domain
-                  </dt>
-                  <dd className="text-[13.5px] font-semibold text-slate-900 mt-1 leading-snug">
+                  <dt className="text-xs font-medium text-slate-400">Domain</dt>
+                  <dd className="text-[14px] font-semibold text-slate-900 mt-0.5 leading-snug">
                     {note.domain || 'Engineering'}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-400">
-                    Published
-                  </dt>
-                  <dd className="text-[13.5px] font-semibold text-slate-900 mt-1 leading-snug tabular-nums">
+                  <dt className="text-xs font-medium text-slate-400">Published</dt>
+                  <dd className="text-[14px] font-semibold text-slate-900 mt-0.5 leading-snug tabular-nums">
                     {formatFullDate(note.publishedAt)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-400">
-                    Length
-                  </dt>
-                  <dd className="text-[13.5px] font-semibold text-slate-900 mt-1 leading-snug tabular-nums">
+                  <dt className="text-xs font-medium text-slate-400">Reading time</dt>
+                  <dd className="text-[14px] font-semibold text-slate-900 mt-0.5 leading-snug tabular-nums">
                     {readTime}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-400">
-                    Format
-                  </dt>
-                  <dd className="text-[13.5px] font-semibold text-slate-900 mt-1 leading-snug">
-                    {hasPdf ? 'Web Note + PDF' : 'Web Monograph'}
                   </dd>
                 </div>
               </dl>
 
-              {/* Cover Banner (if cover exists without PDF, show it framed here) */}
+              {/* Cover Banner (only when cover exists without a PDF card) */}
               {note.coverImageUrl && !hasPdf && (
                 <figure className="mt-9">
                   <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 sm:p-4 overflow-hidden">
@@ -441,9 +435,10 @@ export default function ResearchDetail({ siteInfo }: ResearchDetailProps) {
                     href={note.pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-sky-700 hover:text-sky-900 underline decoration-sky-300 underline-offset-4 whitespace-nowrap shrink-0 transition-colors"
+                    className="inline-flex items-center gap-1 font-semibold text-sky-700 hover:text-sky-900 underline decoration-sky-300 underline-offset-4 whitespace-nowrap shrink-0 transition-colors"
                   >
-                    Full Report (PDF) ↗
+                    <span>Full Report (PDF)</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 ) : (
                   <Link

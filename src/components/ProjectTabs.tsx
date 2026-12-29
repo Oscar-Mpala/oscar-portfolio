@@ -1,80 +1,69 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Globe, AppWindow, Cpu } from 'lucide-react';
-import { PROJECT_CATEGORIES, ProjectCategory } from '../mockData';
+import { PROJECT_CATEGORIES, type ProjectCategory } from '../mockData';
 
 interface ProjectTabsProps {
   activeTab: ProjectCategory;
   onChange: (tab: ProjectCategory) => void;
-  counts: Record<ProjectCategory, number>;
+  counts?: Partial<Record<ProjectCategory, number>>;
   layoutId?: string;
 }
-
-const ICONS: Record<ProjectCategory, React.FC<{ className?: string }>> = {
-  website: Globe,
-  webapp: AppWindow,
-  hardware: Cpu
-};
 
 export default function ProjectTabs({
   activeTab,
   onChange,
   counts,
-  layoutId = 'activeProjectTab'
+  layoutId = 'projectActiveTab',
 }: ProjectTabsProps) {
   return (
-    <div className="flex flex-col items-center gap-3 mb-10">
+    <div className="mb-10 sm:mb-12 flex justify-center">
       <div
         role="tablist"
         aria-label="Project categories"
-        className="inline-flex flex-wrap items-center justify-center gap-1 p-1.5 bg-white border border-slate-200 rounded-2xl sm:rounded-full shadow-sm"
+        className="inline-flex items-center gap-6 sm:gap-10 border-b border-slate-300/80"
       >
-        {PROJECT_CATEGORIES.map((cat) => {
-          const Icon = ICONS[cat.id];
-          const isActive = activeTab === cat.id;
+        {PROJECT_CATEGORIES.map((category) => {
+          const isActive = activeTab === category.id;
+          const count = counts?.[category.id];
 
           return (
             <button
-              key={cat.id}
+              key={category.id}
               type="button"
               role="tab"
               aria-selected={isActive}
-              onClick={() => onChange(cat.id)}
-              className={`relative px-4 sm:px-5 py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center gap-2 ${
-                isActive ? 'text-white' : 'text-slate-600 hover:text-slate-900'
+              onClick={() => onChange(category.id)}
+              className={`relative pb-3.5 text-sm sm:text-[15px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                isActive
+                  ? 'text-slate-900 font-semibold'
+                  : 'text-slate-500 hover:text-slate-800'
               }`}
             >
+              <span className="inline-flex items-baseline gap-1.5">
+                <span className="sm:hidden">{category.shortLabel}</span>
+                <span className="hidden sm:inline">{category.label}</span>
+                {typeof count === 'number' && (
+                  <span
+                    className={`text-xs tabular-nums transition-colors ${
+                      isActive ? 'text-sky-600' : 'text-slate-400'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                )}
+              </span>
+
               {isActive && (
                 <motion.span
                   layoutId={layoutId}
-                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 bg-sky-600 rounded-xl sm:rounded-full shadow-sm"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  className="absolute left-0 right-0 -bottom-px h-[2px] bg-sky-600 rounded-full"
                 />
               )}
-
-              <span className="relative z-10 flex items-center gap-2">
-                <Icon className="w-4 h-4 shrink-0" />
-                <span className="hidden sm:inline">{cat.label}</span>
-                <span className="sm:hidden">{cat.shortLabel}</span>
-                <span
-                  className={`text-[11px] font-semibold px-1.5 py-0.5 rounded-full tabular-nums ${
-                    isActive
-                      ? 'bg-white/20 text-white'
-                      : 'bg-slate-100 text-slate-500'
-                  }`}
-                >
-                  {counts[cat.id] ?? 0}
-                </span>
-              </span>
             </button>
           );
         })}
       </div>
-
-      {/* Subtle one-line context under the active tab */}
-      <p className="text-sm text-slate-500 text-center max-w-xl">
-        {PROJECT_CATEGORIES.find((c) => c.id === activeTab)?.description}
-      </p>
     </div>
   );
 }

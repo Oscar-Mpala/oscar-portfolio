@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
   ArrowLeft,
+  ArrowUpRight,
   Github,
   ExternalLink,
   FileText,
@@ -10,11 +11,31 @@ import {
   ChevronRight,
   Loader2,
   Maximize2,
+  MessageCircle,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import HardwareArticle from '../components/HardwareArticle';
 import ImageLightbox, { type LightboxImage } from '../components/ImageLightbox';
+import type { PackageTier, ProjectCaseStudy } from '../mockData';
+
+const TIER_STYLES: Record<PackageTier, { label: string; className: string }> = {
+  starter: {
+    label: 'Starter',
+    className:
+      'bg-slate-100 text-slate-700 border-slate-200/90 hover:bg-slate-200/70',
+  },
+  professional: {
+    label: 'Professional',
+    className:
+      'bg-sky-50 text-sky-700 border-sky-200/80 hover:bg-sky-100/80',
+  },
+  premium: {
+    label: 'Premium',
+    className:
+      'bg-slate-900 text-white border-slate-900 hover:bg-slate-800',
+  },
+};
 
 interface ProjectDetailProps {
   projectsData: any[];
@@ -97,7 +118,23 @@ export default function ProjectDetail({ projectsData, siteInfo }: ProjectDetailP
     );
   }
 
-  // Standard Case-Study layout for Client Websites & Web Apps
+  const tierBadge = project.packageTier
+    ? TIER_STYLES[project.packageTier as PackageTier]
+    : null;
+
+  const caseStudy: ProjectCaseStudy | undefined = project.caseStudy;
+
+  const whatsappBase =
+    siteInfo?.whatsapp?.split('?')[0] || 'https://wa.me/263790912255';
+  const whatsappText =
+    caseStudy?.whatsappPrompt ||
+    `Hi Oscar, I saw ${project.title} on oscarmpala.co.zw and would like to discuss a similar build.`;
+  const whatsappInquiryUrl = `${whatsappBase}?text=${encodeURIComponent(whatsappText)}`;
+
+  const hasLiveUrl = Boolean(project.liveUrl?.trim());
+  const hasBriefDoc = Boolean(project.briefDocUrl?.trim());
+  const hasGithub = Boolean(project.githubUrl?.trim());
+
   return (
     <>
       <Navbar siteInfo={siteInfo} />
@@ -114,13 +151,30 @@ export default function ProjectDetail({ projectsData, siteInfo }: ProjectDetailP
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col gap-10"
+            className="flex flex-col gap-9"
           >
-            {/* Title & Tech Stack */}
+            {/* Title, Tier Pill & Tech Stack */}
             <div className="text-center">
-              <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">
+              {tierBadge && (
+                <div className="mb-4 flex items-center justify-center gap-2.5">
+                  <Link
+                    to="/#pricing"
+                    className={`inline-flex items-center px-3 py-1 rounded-md text-xs font-medium border transition-colors ${tierBadge.className}`}
+                  >
+                    {tierBadge.label}
+                  </Link>
+                  {project.buildType === 'Client Build' && (
+                    <span className="text-xs font-medium text-slate-500">
+                      Client Build
+                    </span>
+                  )}
+                </div>
+              )}
+
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight leading-tight">
                 {project.title}
               </h1>
+
               <div className="flex flex-wrap justify-center gap-2">
                 {project.techStack.map((tag: string, idx: number) => (
                   <span
@@ -166,7 +220,6 @@ export default function ProjectDetail({ projectsData, siteInfo }: ProjectDetailP
                   </div>
                 )}
 
-                {/* Subtle Full-Screen Trigger Pill */}
                 <button
                   type="button"
                   onClick={(e) => {
@@ -216,77 +269,124 @@ export default function ProjectDetail({ projectsData, siteInfo }: ProjectDetailP
               )}
             </div>
 
-            {/* Description & Details */}
-            <div className="prose prose-lg max-w-none text-slate-600">
-              <p className="text-xl leading-relaxed mb-8 text-center px-4">
-                {project.shortDesc}
-              </p>
+            {/* Lead Summary */}
+            <p className="text-lg sm:text-xl leading-relaxed text-slate-600 text-center max-w-3xl mx-auto px-2">
+              {project.shortDesc}
+            </p>
 
-              <div className="bg-white p-8 md:p-10 rounded-2xl border border-slate-200 shadow-sm">
-                <h3 className="text-slate-900 font-bold text-2xl mb-6">Project Overview</h3>
-                <p className="whitespace-pre-line leading-relaxed text-slate-600">
+            {/* Single Calm Editorial Breakdown (No Duplicate Prose Block) */}
+            <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-7 sm:p-10">
+              {caseStudy ? (
+                <div className="space-y-7">
+                  <p className="text-base sm:text-[17px] text-slate-800 leading-relaxed">
+                    {caseStudy.bottleneck}
+                  </p>
+
+                  <div>
+                    <h2 className="text-sm font-semibold text-slate-900 mb-3.5">
+                      What was built
+                    </h2>
+                    <ul className="space-y-2.5 text-[15px] text-slate-600 leading-relaxed">
+                      {caseStudy.solution.map((point, idx) => (
+                        <li key={idx} className="flex items-start gap-3">
+                          <span className="mt-2 w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-6 border-t border-slate-100 text-[15px] text-slate-600 leading-relaxed">
+                    <span className="font-semibold text-slate-900">Local fit: </span>
+                    {caseStudy.localIntegration}
+                  </div>
+                </div>
+              ) : (
+                <p className="whitespace-pre-line leading-relaxed text-slate-600 text-[15.5px] sm:text-base">
                   {project.longDesc ||
                     'Detailed project documentation and architecture overview goes here.'}
                 </p>
+              )}
+            </section>
+
+            {/* Clean Conversion Banner */}
+            <section className="bg-slate-900 text-white rounded-2xl p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
+              <div className="max-w-md">
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+                  Want a similar site for your business?
+                </h2>
+                <p className="text-sm text-slate-300 mt-2 leading-relaxed">
+                  {tierBadge ? (
+                    <>
+                      Built under the{' '}
+                      <Link
+                        to="/#pricing"
+                        className="text-white font-medium underline decoration-slate-500 underline-offset-4 hover:decoration-sky-400 transition-colors"
+                      >
+                        {tierBadge.label} tier
+                      </Link>{' '}
+                      — message on WhatsApp to discuss your scope and timeline.
+                    </>
+                  ) : (
+                    'Message on WhatsApp to discuss your scope, features, and timeline.'
+                  )}
+                </p>
               </div>
-            </div>
 
-            {/* Action Buttons (Bottom) */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
-              {project.briefDocUrl ? (
+              <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+                {hasLiveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-sm font-bold transition-colors whitespace-nowrap"
+                  >
+                    <span>{caseStudy?.ctaLabel || 'Open Live Site'}</span>
+                    <ExternalLink className="w-4 h-4 shrink-0" />
+                  </a>
+                )}
+
                 <a
-                  href={project.briefDocUrl}
+                  href={whatsappInquiryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 px-6 py-4 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 rounded-xl transition-all font-bold shadow-sm hover:border-sky-300 hover:text-sky-600"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold transition-colors whitespace-nowrap"
                 >
-                  <FileText size={20} /> Download Report
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>Request Similar Build</span>
+                  <ArrowUpRight className="w-4 h-4 shrink-0" />
                 </a>
-              ) : (
-                <button
-                  disabled
-                  className="flex items-center justify-center gap-2 px-6 py-4 bg-slate-50 border border-slate-200 text-slate-400 rounded-xl font-bold opacity-60 cursor-not-allowed"
-                >
-                  <FileText size={20} /> No Report
-                </button>
-              )}
+              </div>
+            </section>
 
-              {project.githubUrl ? (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 px-6 py-4 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 rounded-xl transition-all font-bold shadow-sm hover:border-slate-400"
-                >
-                  <Github size={20} /> GitHub Repo
-                </a>
-              ) : (
-                <button
-                  disabled
-                  className="flex items-center justify-center gap-2 px-6 py-4 bg-slate-50 border border-slate-200 text-slate-400 rounded-xl font-bold opacity-60 cursor-not-allowed"
-                >
-                  <Github size={20} /> Repo Private
-                </button>
-              )}
+            {/* Quiet Supporting Links */}
+            {(hasBriefDoc || hasGithub) && (
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-500">
+                {hasBriefDoc && (
+                  <a
+                    href={project.briefDocUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium hover:text-slate-900 underline-offset-4 hover:underline transition-colors"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>Project Brief (PDF)</span>
+                  </a>
+                )}
 
-              {project.liveUrl ? (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 px-6 py-4 bg-sky-600 hover:bg-sky-700 text-white rounded-xl transition-all font-bold shadow-sm"
-                >
-                  <ExternalLink size={20} /> Live Site
-                </a>
-              ) : (
-                <button
-                  disabled
-                  className="flex items-center justify-center gap-2 px-6 py-4 bg-slate-200 border border-slate-300 text-slate-500 rounded-xl font-bold opacity-60 cursor-not-allowed"
-                >
-                  <ExternalLink size={20} /> Offline
-                </button>
-              )}
-            </div>
+                {hasGithub && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium hover:text-slate-900 underline-offset-4 hover:underline transition-colors"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>View Source on GitHub</span>
+                  </a>
+                )}
+              </div>
+            )}
           </motion.div>
         </div>
       </main>

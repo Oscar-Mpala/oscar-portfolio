@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
+import { ArrowRight, FileText } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import {
@@ -15,7 +16,7 @@ interface ResearchHubProps {
 }
 
 function formatMonthYear(dateStr?: string): string {
-  if (!dateStr) return 'Unpublished';
+  if (!dateStr) return 'Draft';
   const parts = dateStr.split('-').map(Number);
   if (parts.length !== 3 || parts.some(Number.isNaN)) return dateStr;
   const date = new Date(parts[0], parts[1] - 1, parts[2]);
@@ -83,45 +84,61 @@ export default function ResearchHub({ siteInfo }: ResearchHubProps) {
             transition={{ duration: 0.28, ease: 'easeOut' }}
             className="mb-10"
           >
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 mb-3">
-              Research &amp; Lab Notes
+            <p className="text-sm font-medium text-slate-500 mb-2">
+              Research &amp; lab notes
             </p>
-            <h1 className="text-3xl sm:text-[2.6rem] font-bold text-slate-900 tracking-tight leading-[1.12] mb-3.5">
+            <h1 className="text-3xl sm:text-[2.6rem] font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-3.5">
               Engineering <span className="text-sky-600">Notes</span>
             </h1>
-            <p className="text-base sm:text-[17px] text-slate-600 max-w-[640px] leading-[1.68]">
+            <p className="text-base sm:text-[17px] text-slate-600 max-w-[620px] leading-[1.68]">
               Benchtop findings, circuit analyses, and short technical monographs from ongoing hardware and embedded systems work.
             </p>
 
-            {/* Segmented Filter Bar (Matches /projects pill bar) */}
+            {/* Minimalist Underline Filter Bar (Matches ProjectTabs) */}
             {!loading && domainCounts.length > 1 && (
-              <div className="mt-7 inline-flex flex-wrap items-center gap-1.5 p-1.5 bg-white/90 backdrop-blur-sm rounded-full border border-slate-200/90 shadow-xs">
-                {domainCounts.map(({ label, count }) => {
-                  const isActive = selectedDomain === label;
-                  return (
-                    <button
-                      key={label}
-                      type="button"
-                      onClick={() => setSelectedDomain(label)}
-                      className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                        isActive
-                          ? 'bg-sky-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
-                      }`}
-                    >
-                      <span>{label}</span>
-                      <span
-                        className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
+              <div className="mt-8 border-b border-slate-300/80 overflow-x-auto">
+                <div
+                  role="tablist"
+                  aria-label="Research domains"
+                  className="inline-flex items-center gap-6 sm:gap-8"
+                >
+                  {domainCounts.map(({ label, count }) => {
+                    const isActive = selectedDomain === label;
+                    return (
+                      <button
+                        key={label}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setSelectedDomain(label)}
+                        className={`relative pb-3 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
                           isActive
-                            ? 'bg-white/20 text-white'
-                            : 'bg-slate-100 text-slate-500'
+                            ? 'text-slate-900 font-semibold'
+                            : 'text-slate-500 hover:text-slate-800'
                         }`}
                       >
-                        {count}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <span className="inline-flex items-baseline gap-1.5">
+                          <span>{label}</span>
+                          <span
+                            className={`text-xs tabular-nums transition-colors ${
+                              isActive ? 'text-sky-600' : 'text-slate-400'
+                            }`}
+                          >
+                            {count}
+                          </span>
+                        </span>
+
+                        {isActive && (
+                          <motion.span
+                            layoutId="researchDomainTab"
+                            transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                            className="absolute left-0 right-0 -bottom-px h-[2px] bg-sky-600 rounded-full"
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </motion.header>
@@ -134,7 +151,7 @@ export default function ResearchHub({ siteInfo }: ResearchHubProps) {
                   key={i}
                   className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 animate-pulse"
                 >
-                  <div className="h-3 w-40 bg-slate-200 rounded mb-4" />
+                  <div className="h-3.5 w-36 bg-slate-200 rounded mb-4" />
                   <div className="h-6 w-2/3 bg-slate-200 rounded mb-3" />
                   <div className="h-4 w-full bg-slate-100 rounded mb-2" />
                   <div className="h-4 w-4/5 bg-slate-100 rounded" />
@@ -173,23 +190,26 @@ export default function ResearchHub({ siteInfo }: ResearchHubProps) {
                     to={`/research/${note.slug}`}
                     className={`group block bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:border-sky-300 hover:shadow-md transition-all duration-200 p-6 sm:p-8 ${
                       note.coverImageUrl
-                        ? 'grid grid-cols-1 md:grid-cols-[1fr_210px] gap-6 items-center'
+                        ? 'grid grid-cols-1 sm:grid-cols-[1fr_112px] gap-6 sm:gap-8 items-center'
                         : ''
                     }`}
                   >
                     <div className="min-w-0">
-                      {/* Meta Row */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-                          <span className="text-slate-600">{note.domain || 'Research'}</span>
-                          {' · '}
-                          {formatMonthYear(note.publishedAt)}
-                        </p>
-
+                      {/* Quiet Meta Row */}
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 mb-3">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium border border-slate-200/80">
+                          {note.domain || 'Research'}
+                        </span>
+                        <span className="text-slate-300">·</span>
+                        <span>{formatMonthYear(note.publishedAt)}</span>
                         {note.pdfUrl && (
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-sky-700">
-                            PDF Attached
-                          </span>
+                          <>
+                            <span className="text-slate-300">·</span>
+                            <span className="inline-flex items-center gap-1 text-sky-700 font-medium">
+                              <FileText className="w-3.5 h-3.5" />
+                              PDF included
+                            </span>
+                          </>
                         )}
                       </div>
 
@@ -200,31 +220,32 @@ export default function ResearchHub({ siteInfo }: ResearchHubProps) {
 
                       {/* Summary */}
                       {note.summary && (
-                        <p className="text-sm sm:text-[15.5px] text-slate-600 mt-2.5 leading-[1.7] max-w-[660px] line-clamp-3">
+                        <p className="text-sm sm:text-[15.5px] text-slate-600 mt-2.5 leading-[1.7] max-w-[640px] line-clamp-3">
                           {note.summary}
                         </p>
                       )}
 
                       {/* Footer Meta & CTA */}
                       <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                        <div className="text-xs text-slate-400 truncate max-w-[70%]">
+                        <div className="text-xs text-slate-400 truncate max-w-[72%]">
                           {note.tags && note.tags.length > 0
                             ? note.tags.join(' · ')
                             : note.role || note.supervision || 'Technical Monograph'}
                         </div>
-                        <span className="text-xs font-semibold text-sky-700 group-hover:translate-x-0.5 transition-transform whitespace-nowrap">
-                          Read note →
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 group-hover:translate-x-0.5 transition-transform whitespace-nowrap">
+                          <span>Read note</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
                         </span>
                       </div>
                     </div>
 
-                    {/* Optional Cover Thumbnail */}
+                    {/* Natural Vertical A4 Cover Silhouette */}
                     {note.coverImageUrl && (
-                      <div className="rounded-lg border border-slate-200 bg-slate-50 p-2 overflow-hidden">
+                      <div className="hidden sm:block w-[112px] aspect-[1/1.414] rounded-md border border-slate-200 bg-white shadow-xs overflow-hidden shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:border-sky-300">
                         <img
                           src={note.coverImageUrl}
-                          alt={note.title}
-                          className="w-full aspect-[16/10] object-cover rounded bg-white"
+                          alt={`${note.title} cover`}
+                          className="w-full h-full object-cover object-top bg-white"
                           referrerPolicy="no-referrer"
                         />
                       </div>

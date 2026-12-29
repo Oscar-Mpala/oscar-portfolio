@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 interface FAQItem {
   question: string;
@@ -9,37 +9,45 @@ interface FAQItem {
 
 const faqs: FAQItem[] = [
   {
-    question: "How much does a website cost?",
-    answer: "It depends on the scope of your project, but I believe in transparent pricing. Simple, professional websites start at $100. Growing businesses that need content management and custom design usually invest around $250, while complex e-commerce or custom web applications start at $500. After our initial consultation, I will provide a fixed quote so there are no surprise fees."
+    question: 'How much does a website cost?',
+    answer:
+      'Simple, focused business websites start at $100. Service sites with interactive quote builders, booking flows, or CMS control start at $250, while custom e-commerce stores and web applications start at $500. After an initial conversation, I give a fixed upfront quote with no surprise fees.',
   },
   {
-    question: "How long does a typical project take?",
-    answer: "Timelines vary based on complexity. A Starter website usually takes 1 to 2 weeks. A Professional multi-page site with a CMS might take 3 to 4 weeks, while complex Premium applications or e-commerce platforms can take 6+ weeks. We will establish a clear, mutually agreed-upon timeline and milestones before any work begins."
+    question: 'How long does a typical project take?',
+    answer:
+      'A Starter website usually takes 1 to 2 weeks. A Professional multi-page site or booking platform takes around 2 to 4 weeks, and larger e-commerce or custom web applications take 4 to 6+ weeks depending on scope. We agree on clear milestones before work begins.',
   },
   {
-    question: "What do you need from me to get started?",
-    answer: "To kick things off, I typically need a brief overview of your business goals, any existing brand assets (like logos, colors, or fonts), and a general idea of the content (text and images) you want to include. Don't worry if you don't have everything perfectly organized yet—part of my job is to guide you through structuring your content effectively."
+    question: 'What do you need from me to get started?',
+    answer:
+      'A brief overview of your business goals, any existing brand assets (logo, colours, or photos), and a rough idea of what you want visitors to do on the site. If your copy or structure is not ready yet, I help organize it during discovery.',
   },
   {
     question: "What if I don't know exactly what I want yet?",
-    answer: "That is completely fine! Many clients start with just a general idea or a business problem they need solved. During our initial discovery phase, we'll discuss your goals, target audience, and pain points. I will then propose a strategic solution and design direction tailored specifically to your business."
+    answer:
+      'That is completely fine. Most projects start from a simple problem—like too many repetitive pricing DMs or no clean way to take bookings. We talk through how your business runs, and I recommend a practical structure and budget range.',
   },
   {
-    question: "Will I be able to update the website myself?",
-    answer: "Absolutely. If your project requires regular updates (like a blog, portfolio, or store inventory), I build the site with a user-friendly Content Management System (CMS) or a custom admin dashboard. You will be able to edit text, add images, and manage products without needing to write a single line of code."
+    question: 'Will I be able to update the website myself?',
+    answer:
+      'Yes. If you plan to update products, articles, or service listings regularly, I connect a clean CMS or dashboard so you can edit text, swap photos, and publish updates without touching code.',
   },
   {
-    question: "Can you integrate third-party services and custom functionality?",
-    answer: "Yes. As a full-stack developer, I can integrate a wide variety of third-party tools into your website. This includes payment gateways (like Stripe, PayPal, Paynow, and EcoCash), CRM systems, email marketing software, analytics, and custom APIs to ensure your website operates seamlessly with your existing business processes."
+    question: 'Can you integrate local payments and WhatsApp workflows?',
+    answer:
+      'Yes. I integrate Zimbabwean payment gateways like Paynow (EcoCash and Zimswitch), structured WhatsApp quote and booking handoffs, analytics, and third-party APIs tailored to how local businesses close sales.',
   },
   {
-    question: "What happens after my website is launched?",
-    answer: "I don't just launch your site and disappear. All of my packages include a period of post-launch support to ensure everything runs smoothly and to handle any immediate questions. For ongoing peace of mind, I also offer monthly maintenance retainers for continuous updates, security monitoring, and performance optimization."
+    question: 'What happens after my website launches?',
+    answer:
+      'Every project includes post-launch handover and support to make sure everything runs smoothly in production. If you need ongoing feature additions or updates later, we can handle them per request or on a simple maintenance plan.',
   },
   {
-    question: "Will I receive documentation and full project access?",
-    answer: "Yes, 100%. Upon completion and final payment, you fully own the website. I will transfer all source code, domain configurations, and hosting accounts over to you. I also provide comprehensive documentation and guides on how to manage, use, and scale your new digital platform."
-  }
+    question: 'Will I own my domain, code, and hosting?',
+    answer:
+      'Yes, 100%. Upon completion and final payment, you own the site, source code, and domain configuration outright, along with clear handover notes on how to manage everything.',
+  },
 ];
 
 export default function FAQ() {
@@ -50,45 +58,48 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="py-20 relative">
+    <section id="faq" className="py-20 relative scroll-mt-24">
       <div className="container mx-auto px-6 max-w-4xl">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-semibold uppercase tracking-wider mb-4">
-            <HelpCircle className="w-3.5 h-3.5" />
-            Frequently Asked Questions
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-            Got Questions? <span className="text-sky-600">I've Got Answers</span>
+        <div className="text-center mb-12">
+          <p className="text-sm font-medium text-slate-500 mb-2">FAQ</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-3">
+            Common <span className="text-sky-600">Questions</span>
           </h2>
-          <p className="text-slate-600 max-w-2xl mx-auto">
-            Everything you need to know about working together, project processes, and deliverables.
+          <p className="text-slate-600 max-w-xl mx-auto">
+            Pricing, timelines, local integrations, and what to expect once we start.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="bg-white border border-slate-200 rounded-2xl shadow-xs divide-y divide-slate-200 overflow-hidden">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
-              <div 
-                key={index} 
-                className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm transition-all duration-200 hover:border-slate-300"
-              >
+              <div key={faq.question}>
                 <button
+                  type="button"
+                  aria-expanded={isOpen}
                   onClick={() => toggleFAQ(index)}
-                  className="w-full py-5 px-6 text-left flex items-center justify-between gap-4 focus:outline-none"
+                  className="w-full py-5 px-6 sm:px-7 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors cursor-pointer focus:outline-none focus-visible:bg-slate-50"
                 >
-                  <span className="text-lg font-semibold text-slate-900">{faq.question}</span>
-                  <ChevronDown className={`w-5 h-5 text-slate-500 transition-transform duration-300 ${isOpen ? 'rotate-180 text-sky-600' : ''}`} />
+                  <span className="text-[15.5px] sm:text-base font-semibold text-slate-900">
+                    {faq.question}
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-sky-600' : ''
+                    }`}
+                  />
                 </button>
-                <AnimatePresence>
+                <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
+                      transition={{ duration: 0.2, ease: 'easeOut' }}
+                      className="overflow-hidden"
                     >
-                      <div className="px-6 pb-6 text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                      <div className="px-6 sm:px-7 pb-5 text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-3xl">
                         {faq.answer}
                       </div>
                     </motion.div>

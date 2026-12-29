@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ProjectCard from '../components/ProjectCard';
 import ProjectTabs from '../components/ProjectTabs';
-import { ProjectCategory } from '../mockData';
+import type { ProjectCategory } from '../mockData';
 
 interface AllProjectsProps {
   projectsData: any[];
@@ -20,7 +21,6 @@ export default function AllProjects({ projectsData, siteInfo }: AllProjectsProps
   const activeTab: ProjectCategory =
     tabParam && VALID_TABS.includes(tabParam) ? tabParam : 'website';
 
-  // Instantly snap to the top of the page when loaded or when switching tabs
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [activeTab]);
@@ -38,7 +38,7 @@ export default function AllProjects({ projectsData, siteInfo }: AllProjectsProps
     () => ({
       website: projectsData.filter((p) => (p.category ?? 'website') === 'website').length,
       webapp: projectsData.filter((p) => p.category === 'webapp').length,
-      hardware: projectsData.filter((p) => p.category === 'hardware').length
+      hardware: projectsData.filter((p) => p.category === 'hardware').length,
     }),
     [projectsData]
   );
@@ -51,7 +51,6 @@ export default function AllProjects({ projectsData, siteInfo }: AllProjectsProps
   return (
     <>
       <Navbar siteInfo={siteInfo} />
-      {/* Added relative z-10 so it sits properly above the blueprint background */}
       <main className="flex-1 pt-32 pb-20 relative z-10">
         <div className="container mx-auto px-6 max-w-7xl">
           <motion.div
@@ -59,7 +58,6 @@ export default function AllProjects({ projectsData, siteInfo }: AllProjectsProps
             animate={{ opacity: 1, y: 0 }}
             className="text-center mb-12"
           >
-            {/* Fixed the dark-theme text colors to match the light-theme palette */}
             <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">
               All <span className="text-sky-600">Projects</span>
             </h1>
@@ -76,17 +74,31 @@ export default function AllProjects({ projectsData, siteInfo }: AllProjectsProps
           />
 
           {filteredProjects.length > 0 ? (
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-            >
-              {filteredProjects.map((project, index) => (
-                <ProjectCard key={project.id} project={project} index={index} />
-              ))}
-            </motion.div>
+            <>
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+              >
+                {filteredProjects.map((project, index) => (
+                  <ProjectCard key={project.id} project={project} index={index} />
+                ))}
+              </motion.div>
+
+              {activeTab !== 'hardware' && (
+                <div className="mt-12 text-center">
+                  <Link
+                    to="/#pricing"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-sky-600 transition-colors"
+                  >
+                    <span>Compare Starter, Professional &amp; Premium packages</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              )}
+            </>
           ) : (
             <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center max-w-xl mx-auto shadow-sm">
               <p className="text-slate-900 font-bold mb-1">Documentation in progress</p>

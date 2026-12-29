@@ -20,9 +20,9 @@ export default function MathBlock({ latex, label, note }: MathBlockProps) {
   }, [latex]);
 
   return (
-    <div className="my-6 bg-slate-50/80 border-y border-slate-200/90 px-4 sm:px-5 py-4 rounded-lg">
+    <div className="my-6 bg-slate-50/80 border border-slate-200/80 px-4 sm:px-5 py-4 rounded-lg">
       {label && (
-        <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 mb-2">
+        <div className="text-xs font-medium text-slate-500 mb-2">
           {label}
         </div>
       )}
